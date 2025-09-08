@@ -1,0 +1,84 @@
+name: 'Notify'
+description: 'Send notifications about workflow status'
+
+inputs:
+  webhook-url:
+    description: 'Webhook URL for notifications'
+    required: false
+  status:
+    description: 'Status to report (success/failure/warning)'
+    required: true
+  title:
+    description: 'Notification title'
+    required: true
+  message:
+    description: 'Notification message'
+    required: false
+  mention-on-failure:
+    description: 'Whether to mention team on failure'
+    required: false
+    default: 'true'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Prepare notification
+      shell: bash
+      run: |
+        case "${{ inputs.status }}" in
+          "success")
+            echo "EMOJI=✅" >> $GITHUB_ENV
+            echo "COLOR=good" >> $GITHUB_ENV
+            ;;
+          "failure")
+            echo "EMOJI=❌" >> $GITHUB_ENV
+            echo "COLOR=danger" >> $GITHUB_ENV
+            ;;
+          "warning")
+            echo "EMOJI=⚠️" >> $GITHUB_ENV
+            echo "COLOR=warning" >> $GITHUB_ENV
+            ;;
+          *)
+            echo "EMOJI=ℹ️" >> $GITHUB_ENV
+            echo "COLOR=#0066cc" >> $GITHUB_ENV
+            ;;
+        esac
+
+    - name: Create PR comment (if applicable)
+      if: github.event_name == 'pull_request'
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const status = '${{ inputs.status }}';
+          const emoji = process.env.EMOJI;
+          const title = '${{ inputs.title }}';
+          const message = '${{ inputs.message }}' || 'No additional details';
+          
+          const body = `${emoji} **${title}**
+          
+          ${message}
+          
+          **Workflow:** ${{ github.workflow }}
+          **Run:** ${{ github.run_id }}
+          **Commit:** ${{ github.sha }}`;
+          
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: body
+          });
+
+    - name: Send webhook notification
+      if: inputs.webhook-url != ''
+      shell: bash
+      run: |
+        echo "📢 Sending webhook notification..."
+        # Add webhook notification logic here
+        echo "Webhook would be sent to: ${{ inputs.webhook-url }}"
+
+    - name: Log notification
+      shell: bash
+      run: |
+        echo "${{ env.EMOJI }} **${{ inputs.title }}**" >> $GITHUB_STEP_SUMMARY
+        echo "${{ inputs.message }}" >> $GITHUB_STEP_SUMMARY

@@ -1,0 +1,57 @@
+name: 'Build Packages'
+description: 'Build specific packages or all packages in the monorepo'
+
+inputs:
+  filter:
+    description: 'Turbo filter pattern (e.g., "./packages/*" or specific package name)'
+    required: false
+    default: ''
+  environment:
+    description: 'Build environment'
+    required: false
+    default: 'development'
+  upload-artifacts:
+    description: 'Whether to upload build artifacts'
+    required: false
+    default: 'false'
+
+outputs:
+  build-status:
+    description: 'Build status (success/failure)'
+    value: ${{ steps.build.outcome }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Build packages
+      id: build
+      shell: bash
+      run: |
+        echo "🔨 Building packages..."
+        if [ -n "${{ inputs.filter }}" ]; then
+          echo "Building with filter: ${{ inputs.filter }}"
+          pnpm turbo build --filter="${{ inputs.filter }}"
+        else
+          echo "Building all packages"
+          pnpm build
+        fi
+      env:
+        NODE_ENV: ${{ inputs.environment }}
+
+    - name: Upload build artifacts
+      if: inputs.upload-artifacts == 'true' && steps.build.outcome == 'success'
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-artifacts-${{ github.run_id }}
+        path: |
+          apps/*/dist
+          packages/*/dist
+        retention-days: 7
+
+    - name: Build summary
+      shell: bash
+      run: |
+        echo "## 🔨 Build Summary" >> $GITHUB_STEP_SUMMARY
+        echo "**Filter:** ${{ inputs.filter || 'All packages' }}" >> $GITHUB_STEP_SUMMARY
+        echo "**Environment:** ${{ inputs.environment }}" >> $GITHUB_STEP_SUMMARY
+        echo "**Status:** ${{ steps.build.outcome == 'success' && '✅ Success' || '❌ Failed' }}" >> $GITHUB_STEP_SUMMARY

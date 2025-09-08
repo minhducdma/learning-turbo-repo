@@ -1,0 +1,85 @@
+name: 'Quality Check'
+description: 'Run linting, formatting check and type checking'
+
+inputs:
+  skip-lint:
+    description: 'Skip linting'
+    required: false
+    default: 'false'
+  skip-format-check:
+    description: 'Skip format checking'
+    required: false
+    default: 'false'
+  skip-type-check:
+    description: 'Skip type checking'
+    required: false
+    default: 'false'
+  filter:
+    description: 'Turbo filter pattern'
+    required: false
+    default: ''
+
+outputs:
+  lint-status:
+    description: 'Lint status'
+    value: ${{ steps.lint.outcome }}
+  format-status:
+    description: 'Format check status'
+    value: ${{ steps.format.outcome }}
+  type-status:
+    description: 'Type check status'
+    value: ${{ steps.types.outcome }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run linting
+      id: lint
+      if: inputs.skip-lint != 'true'
+      shell: bash
+      run: |
+        echo "🔍 Running ESLint..."
+        if [ -n "${{ inputs.filter }}" ]; then
+          pnpm turbo lint --filter="${{ inputs.filter }}"
+        else
+          pnpm lint
+        fi
+
+    - name: Check code formatting
+      id: format
+      if: inputs.skip-format-check != 'true'
+      shell: bash
+      run: |
+        echo "💅 Checking code formatting..."
+        pnpm format:check
+
+    - name: Type checking
+      id: types
+      if: inputs.skip-type-check != 'true'
+      shell: bash
+      run: |
+        echo "🔎 Running type checking..."
+        if [ -n "${{ inputs.filter }}" ]; then
+          pnpm turbo check-types --filter="${{ inputs.filter }}"
+        else
+          pnpm check-types
+        fi
+
+    - name: Quality summary
+      shell: bash
+      run: |
+        echo "## 🔍 Quality Check Summary" >> $GITHUB_STEP_SUMMARY
+        echo "| Check | Status |" >> $GITHUB_STEP_SUMMARY
+        echo "|-------|--------|" >> $GITHUB_STEP_SUMMARY
+        
+        if [ "${{ inputs.skip-lint }}" != "true" ]; then
+          echo "| Lint | ${{ steps.lint.outcome == 'success' && '✅' || '❌' }} |" >> $GITHUB_STEP_SUMMARY
+        fi
+        
+        if [ "${{ inputs.skip-format-check }}" != "true" ]; then
+          echo "| Format | ${{ steps.format.outcome == 'success' && '✅' || '❌' }} |" >> $GITHUB_STEP_SUMMARY
+        fi
+        
+        if [ "${{ inputs.skip-type-check }}" != "true" ]; then
+          echo "| Types | ${{ steps.types.outcome == 'success' && '✅' || '❌' }} |" >> $GITHUB_STEP_SUMMARY
+        fi
