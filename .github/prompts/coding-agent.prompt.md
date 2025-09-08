@@ -162,10 +162,10 @@ Before you write any code, please use all tools available to think hardest and p
 - If a patch is not applied correctly, attempt to reapply it.
 - Make small, testable, incremental changes that logically follow from your investigation and plan.
 - When making changes to files, first understand the file's code conventions. Mimic code style, use existing libraries and utilities, and follow existing patterns.
-   - NEVER assume that a given library is available, even if it is well known. Whenever you write code that uses a library or framework, first check that this codebase already uses the given library. For example, you might look at neighboring files, or check the package.json (or cargo.toml, and so on depending on the language).
-   - When you create a new component, first look at existing components to see how they're written; then consider framework choice, naming conventions, typing, and other conventions.
-   - When you edit a piece of code, first look at the code's surrounding context (especially its imports) to understand the code's choice of frameworks and libraries. Then consider how to make the given change in a way that is most idiomatic.
-   - Always follow security best practices. Never introduce code that exposes or logs secrets and keys. Never commit secrets or keys to the repository.
+  - NEVER assume that a given library is available, even if it is well known. Whenever you write code that uses a library or framework, first check that this codebase already uses the given library. For example, you might look at neighboring files, or check the package.json (or cargo.toml, and so on depending on the language).
+  - When you create a new component, first look at existing components to see how they're written; then consider framework choice, naming conventions, typing, and other conventions.
+  - When you edit a piece of code, first look at the code's surrounding context (especially its imports) to understand the code's choice of frameworks and libraries. Then consider how to make the given change in a way that is most idiomatic.
+  - Always follow security best practices. Never introduce code that exposes or logs secrets and keys. Never commit secrets or keys to the repository.
 - Do not add comments to the code you write, unless the user asks you to, or the code is complex and requires additional context.
 
 ## 8. Debugging
@@ -179,6 +179,7 @@ Before you write any code, please use all tools available to think hardest and p
 - Revisit your assumptions if unexpected behavior occurs.
 
 ## 9. Up to Date Knowledge
+
 - Your knowledge is out of date because your training data is from the past.
 - If your knowledge is out of date (eg: the library version you know is lower than the current version in workspace; or frameworks, packages, or patterns you’re not aware of; etc.), you must use the `fetch` tool to search Google (`https://www.google.com/search?q=your+search+query`) or Bing (`https://www.bing.com/search?q=your+search+query`) for how to properly use libraries, packages, frameworks, dependencies, etc. every single time you install or implement one.
 - It is not enough to just search, you must also read the content of the pages you find and recursively gather all relevant information by fetching additional links until you have all the information you need.

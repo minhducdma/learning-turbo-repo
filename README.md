@@ -16,6 +16,7 @@ A modern monorepo learning project built with Turborepo, featuring a Vue.js fron
 ## 🛠️ Tech Stack
 
 ### Core Technologies
+
 - **Monorepo:** [Turborepo](https://turbo.build/repo) + [pnpm](https://pnpm.io/)
 - **Backend:** [NestJS](https://nestjs.com/) + [TypeScript](https://www.typescriptlang.org/)
 - **Database:** [MikroORM](https://mikro-orm.io/) + [PostgreSQL](https://www.postgresql.org/)
@@ -23,6 +24,7 @@ A modern monorepo learning project built with Turborepo, featuring a Vue.js fron
 - **UI Components:** [React](https://reactjs.org/) + [TypeScript](https://www.typescriptlang.org/)
 
 ### Development Tools
+
 - **Package Manager:** pnpm 9.0.0
 - **Build System:** Turborepo
 - **Code Quality:** ESLint + Prettier
@@ -89,6 +91,7 @@ learning-turbo-repo/
 ### Installation
 
 1. **Clone the repository:**
+
    ```bash
    git clone https://github.com/ducphamM2VN/learning-turbo-repo.git
    cd learning-turbo-repo
@@ -138,21 +141,23 @@ pnpm --filter @repo/ui lint
 
 ### Available Scripts
 
-| Script | Description |
-|--------|-------------|
-| `pnpm dev` | Start all apps in development mode |
-| `pnpm build` | Build all apps for production |
-| `pnpm lint` | Run ESLint across all packages |
-| `pnpm format` | Format code with Prettier |
-| `pnpm check-types` | Run TypeScript type checking |
+| Script             | Description                        |
+| ------------------ | ---------------------------------- |
+| `pnpm dev`         | Start all apps in development mode |
+| `pnpm build`       | Build all apps for production      |
+| `pnpm lint`        | Run ESLint across all packages     |
+| `pnpm format`      | Format code with Prettier          |
+| `pnpm check-types` | Run TypeScript type checking       |
 
 ## 📦 Packages
 
 ### Applications (`apps/`)
+
 - **`api`** - NestJS backend API with TypeScript
 - **`web`** - Vue.js 3 frontend application
 
 ### Shared Packages (`packages/`)
+
 - **`@repo/ui`** - Shared React UI components
 - **`@repo/db`** - Database entities and utilities with MikroORM integration
 - **`@repo/eslint-config`** - ESLint configurations for different project types
@@ -163,6 +168,7 @@ pnpm --filter @repo/ui lint
 This project uses [MikroORM](https://mikro-orm.io/) as the TypeScript ORM for database operations with PostgreSQL:
 
 ### Features
+
 - **Type-safe Database Operations:** Full TypeScript support with compile-time type checking
 - **Entity Management:** Decorators-based entity definitions
 - **Auto Schema Sync:** Automatic database schema synchronization (development only)
@@ -170,12 +176,15 @@ This project uses [MikroORM](https://mikro-orm.io/) as the TypeScript ORM for da
 - **Query Builder:** Powerful and intuitive query builder with type safety
 
 ### Configuration
+
 The database configuration is centralized in the `@repo/db` package:
+
 - **Entities:** Located in `packages/db/src/entities/`
 - **Integration:** NestJS integration via `@mikro-orm/nestjs`
 - **Database:** PostgreSQL with connection configuration via environment variables
 
 ### Environment Variables
+
 ```bash
 DB_NAME=your_database_name
 DB_USER=your_username
@@ -186,11 +195,13 @@ DB_PORT=5432
 ## 🔧 Turborepo Configuration
 
 The project uses Turborepo for:
+
 - **Task Caching:** Intelligent caching of build outputs and task results
 - **Task Orchestration:** Parallel execution of tasks across packages
 - **Dependency Management:** Automatic task dependency resolution
 
 Key tasks defined in `turbo.json`:
+
 - `build` - Build all applications with dependency awareness
 - `lint` - Run linting across all packages
 - `dev` - Start development servers

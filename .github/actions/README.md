@@ -20,8 +20,8 @@ Sets up Node.js, pnpm and caches dependencies.
 - name: Setup Node.js and pnpm
   uses: ./.github/actions/setup-node-pnpm
   with:
-    node-version: "22"
-    install-deps: "true"
+    node-version: '22'
+    install-deps: 'true'
 ```
 
 ### 🔨 build-packages
@@ -40,8 +40,8 @@ Builds packages with optional filtering and artifact upload.
 - name: Build packages
   uses: ./.github/actions/build-packages
   with:
-    filter: "./packages/*"
-    upload-artifacts: "true"
+    filter: './packages/*'
+    upload-artifacts: 'true'
 ```
 
 ### 🔍 quality-check
@@ -61,7 +61,7 @@ Runs linting, formatting check and type checking.
 - name: Run quality checks
   uses: ./.github/actions/quality-check
   with:
-    filter: "./apps/api"
+    filter: './apps/api'
 ```
 
 ### 📢 notify
@@ -81,9 +81,9 @@ Sends notifications about workflow status.
 - name: Notify success
   uses: ./.github/actions/notify
   with:
-    status: "success"
-    title: "Deployment Completed"
-    message: "Successfully deployed to staging"
+    status: 'success'
+    title: 'Deployment Completed'
+    message: 'Successfully deployed to staging'
 ```
 
 ## Benefits
