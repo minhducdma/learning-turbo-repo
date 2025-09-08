@@ -1,8 +1,5 @@
 <template>
-  <button 
-    :class="className" 
-    @click="handleClick"
-  >
+  <button :class="className" @click="handleClick">
     <slot />
   </button>
 </template>

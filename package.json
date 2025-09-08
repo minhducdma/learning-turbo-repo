@@ -36,16 +36,20 @@
     "node": ">=22"
   },
   "lint-staged": {
-    "apps/**/*.{js,ts,vue}": [
-      "pnpm lint:staged",
-      "pnpm format:staged"
+    "apps/api/src/**/*.{js,ts}": [
+      "bash -c 'cd apps/api && pnpm lint:fix'",
+      "prettier --write"
     ],
-    "packages/**/*.{js,ts,vue}": [
-      "pnpm lint:staged",
-      "pnpm format:staged"
+    "apps/web/src/**/*.{js,ts,vue}": [
+      "bash -c 'cd apps/web && pnpm lint:fix'",
+      "prettier --write"
+    ],
+    "packages/ui/src/**/*.{js,ts,vue}": [
+      "bash -c 'cd packages/ui && pnpm lint:fix'",
+      "prettier --write"
     ],
     "*.{json,md,yaml,yml}": [
-      "pnpm format:staged"
+      "prettier --write"
     ]
   }
 }

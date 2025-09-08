@@ -3,7 +3,7 @@
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
   "workspaceFolder": "/workspace",
-  
+
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {
       "installZsh": "false",
@@ -11,11 +11,11 @@
       "configureSshAgent": "true"
     }
   },
-  
+
   "forwardPorts": [3000, 8080, 5050],
-  
+
   "postCreateCommand": "pnpm install",
-  
+
   "customizations": {
     "vscode": {
       "extensions": [
@@ -32,6 +32,6 @@
       }
     }
   },
-  
+
   "remoteUser": "node"
 }

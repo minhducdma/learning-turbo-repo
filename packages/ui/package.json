@@ -8,7 +8,8 @@
     "./UiCode": "./src/UiCode.vue"
   },
   "scripts": {
-    "lint": "eslint . --max-warnings 0",
+    "lint": "eslint src/ --max-warnings 0",
+    "lint:fix": "eslint src/ --max-warnings 0 --fix",
     "generate:component": "turbo gen vue-component",
     "check-types": "vue-tsc --noEmit"
   },
