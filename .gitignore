@@ -7,6 +7,8 @@ node_modules
 /build
 apps/*/dist
 apps/*/build
+packages/*/dist
+packages/*/build
 
 # Logs
 logs
