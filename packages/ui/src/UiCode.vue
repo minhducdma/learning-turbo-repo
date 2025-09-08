@@ -5,9 +5,9 @@
 </template>
 
 <script setup lang="ts">
-interface Props {
-  className?: string;
-}
+  interface Props {
+    className?: string;
+  }
 
-defineProps<Props>();
+  defineProps<Props>();
 </script>
