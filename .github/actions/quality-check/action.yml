@@ -33,12 +33,28 @@ outputs:
 runs:
   using: 'composite'
   steps:
+    - name: Validate setup
+      shell: bash
+      run: |
+        echo "🔧 Validating workspace setup..."
+        echo "📦 pnpm version: $(pnpm --version)"
+        echo "🚀 turbo version: $(pnpm turbo --version || echo 'turbo not found')"
+        echo "📁 Working directory: $(pwd)"
+        echo "📋 Available packages:"
+        find . -name "package.json" -not -path "./node_modules/*" | head -10
+
     - name: Run linting
       id: lint
       if: inputs.skip-lint != 'true'
       shell: bash
       run: |
         echo "🔍 Running ESLint..."
+        # Clean any build artifacts first to prevent ESLint errors
+        echo "🧹 Cleaning build artifacts..."
+        find . -name "dist" -type d -not -path "./node_modules/*" -exec rm -rf {} + 2>/dev/null || true
+        find . -name "build" -type d -not -path "./node_modules/*" -exec rm -rf {} + 2>/dev/null || true
+        
+        # Run linting
         if [ -n "${{ inputs.filter }}" ]; then
           pnpm turbo lint --filter="${{ inputs.filter }}"
         else
@@ -51,7 +67,12 @@ runs:
       shell: bash
       run: |
         echo "💅 Checking code formatting..."
-        pnpm format:check
+        if ! pnpm format:check; then
+          echo "❌ Code formatting issues found"
+          echo "💡 Run 'pnpm format' to fix formatting issues"
+          exit 1
+        fi
+        echo "✅ Code formatting is correct"
 
     - name: Type checking
       id: types
@@ -60,26 +81,54 @@ runs:
       run: |
         echo "🔎 Running type checking..."
         if [ -n "${{ inputs.filter }}" ]; then
+          echo "🎯 Type checking with filter: ${{ inputs.filter }}"
           pnpm turbo check-types --filter="${{ inputs.filter }}"
         else
+          echo "🔍 Type checking all packages..."
           pnpm check-types
         fi
+        echo "✅ Type checking completed successfully"
 
     - name: Quality summary
       shell: bash
       run: |
         echo "## 🔍 Quality Check Summary" >> $GITHUB_STEP_SUMMARY
-        echo "| Check | Status |" >> $GITHUB_STEP_SUMMARY
-        echo "|-------|--------|" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "| Check | Status | Details |" >> $GITHUB_STEP_SUMMARY
+        echo "|-------|--------|---------|" >> $GITHUB_STEP_SUMMARY
         
         if [ "${{ inputs.skip-lint }}" != "true" ]; then
-          echo "| Lint | ${{ steps.lint.outcome == 'success' && '✅' || '❌' }} |" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ steps.lint.outcome }}" = "success" ]; then
+            echo "| 🔍 Lint | ✅ Passed | No linting errors found |" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "| 🔍 Lint | ❌ Failed | ESLint found issues |" >> $GITHUB_STEP_SUMMARY
+          fi
+        else
+          echo "| 🔍 Lint | ⏭️ Skipped | Skipped by configuration |" >> $GITHUB_STEP_SUMMARY
         fi
         
         if [ "${{ inputs.skip-format-check }}" != "true" ]; then
-          echo "| Format | ${{ steps.format.outcome == 'success' && '✅' || '❌' }} |" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ steps.format.outcome }}" = "success" ]; then
+            echo "| 💅 Format | ✅ Passed | Code formatting is correct |" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "| 💅 Format | ❌ Failed | Code formatting issues found |" >> $GITHUB_STEP_SUMMARY
+          fi
+        else
+          echo "| 💅 Format | ⏭️ Skipped | Skipped by configuration |" >> $GITHUB_STEP_SUMMARY
         fi
         
         if [ "${{ inputs.skip-type-check }}" != "true" ]; then
-          echo "| Types | ${{ steps.types.outcome == 'success' && '✅' || '❌' }} |" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ steps.types.outcome }}" = "success" ]; then
+            echo "| 🔎 Types | ✅ Passed | Type checking completed |" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "| 🔎 Types | ❌ Failed | Type checking found errors |" >> $GITHUB_STEP_SUMMARY
+          fi
+        else
+          echo "| 🔎 Types | ⏭️ Skipped | Skipped by configuration |" >> $GITHUB_STEP_SUMMARY
         fi
+        
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "### 📊 Workspace Info" >> $GITHUB_STEP_SUMMARY
+        echo "- **Filter:** ${{ inputs.filter || 'All packages' }}" >> $GITHUB_STEP_SUMMARY
+        echo "- **pnpm version:** $(pnpm --version)" >> $GITHUB_STEP_SUMMARY
+        echo "- **Working directory:** $(pwd)" >> $GITHUB_STEP_SUMMARY
