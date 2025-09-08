@@ -5,17 +5,28 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": ["apps/api/dist/**", "apps/web/dist/**", "packages/*/dist/**"],
+      "outputs": ["dist/**", "build/**", "out/**"],
       "env": ["DB_NAME", "DB_USER", "DB_HOST", "DB_PORT"]
+    },
+    "@repo/eslint-config#build": {
+      "outputs": []
+    },
+    "@repo/typescript-config#build": {
+      "outputs": []
+    },
+    "@repo/ui#build": {
+      "outputs": []
     },
     "lint": {
       "dependsOn": ["^lint"]
     },
     "check-types": {
-      "dependsOn": ["^check-types"]
+      "dependsOn": ["^check-types"],
+      "outputLogs": "errors-only"
     },
     "test": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build"],
+      "outputLogs": "full"
     },
     "dev": {
       "cache": false,

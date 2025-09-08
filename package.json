@@ -3,13 +3,21 @@
   "private": true,
   "scripts": {
     "build": "turbo run build",
+    "build:verbose": "turbo run build --output-logs=full",
     "dev": "turbo run dev",
+    "dev:verbose": "turbo run dev --output-logs=full --log-order=grouped",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint -- --fix",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "format:check": "prettier --check \"**/*.{ts,tsx,md}\"",
+    "lint:verbose": "turbo run lint --output-logs=full",
+    "format": "prettier --write \"**/*.{ts,vue,md,json,yaml,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,vue,md,json,yaml,yml}\"",
+    "format:staged": "prettier --write",
+    "lint:staged": "eslint --fix",
     "check-types": "turbo run check-types",
     "test": "turbo run test",
+    "test:verbose": "turbo run test --output-logs=full",
+    "clean": "turbo run clean",
+    "reset": "pnpm clean && rm -rf node_modules && pnpm install",
     "postinstall": "turbo run build",
     "prepare": "husky",
     "commitlint": "commitlint --edit"
@@ -28,15 +36,19 @@
     "node": ">=22"
   },
   "lint-staged": {
-    "apps/**/*.{js,ts,tsx}": [
-      "eslint --fix",
+    "apps/api/src/**/*.{js,ts}": [
+      "bash -c 'cd apps/api && pnpm lint:fix'",
       "prettier --write"
     ],
-    "packages/**/*.{js,ts,tsx}": [
-      "eslint --fix", 
+    "apps/web/src/**/*.{js,ts,vue}": [
+      "bash -c 'cd apps/web && pnpm lint:fix'",
       "prettier --write"
     ],
-    "*.{json,md}": [
+    "packages/ui/src/**/*.{js,ts,vue}": [
+      "bash -c 'cd packages/ui && pnpm lint:fix'",
+      "prettier --write"
+    ],
+    "*.{json,md,yaml,yml}": [
       "prettier --write"
     ]
   }

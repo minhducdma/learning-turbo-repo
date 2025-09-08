@@ -13,11 +13,11 @@
 </template>
 
 <script setup lang="ts">
-interface Props {
-  className?: string;
-  title: string;
-  href: string;
-}
+  interface Props {
+    className?: string;
+    title: string;
+    href: string;
+  }
 
-defineProps<Props>();
+  defineProps<Props>();
 </script>

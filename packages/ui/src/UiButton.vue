@@ -1,6 +1,6 @@
 <template>
-  <button 
-    :class="className" 
+  <button
+    :class="className"
     @click="handleClick"
   >
     <slot />
@@ -8,14 +8,14 @@
 </template>
 
 <script setup lang="ts">
-interface Props {
-  className?: string;
-  appName: string;
-}
+  interface Props {
+    className?: string;
+    appName: string;
+  }
 
-const props = defineProps<Props>();
+  const props = defineProps<Props>();
 
-const handleClick = () => {
-  alert(`Hello from your ${props.appName} app!`);
-};
+  const handleClick = () => {
+    alert(`Hello from your ${props.appName} app!`);
+  };
 </script>

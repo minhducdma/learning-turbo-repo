@@ -1,52 +1,52 @@
 version: 2
 updates:
   # Enable version updates for npm dependencies
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: 'npm'
+    directory: '/'
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "09:00"
+      interval: 'weekly'
+      day: 'monday'
+      time: '09:00'
     open-pull-requests-limit: 15
     reviewers:
-      - "ducphamM2VN"
+      - 'ducphamM2VN'
     commit-message:
-      prefix: "chore(deps):"
-      include: "scope"
+      prefix: 'chore(deps):'
+      include: 'scope'
     groups:
       development-dependencies:
-        dependency-type: "development"
+        dependency-type: 'development'
         patterns:
-          - "@types/*"
-          - "eslint*"
-          - "prettier*"
-          - "@commitlint/*"
-          - "husky"
-          - "lint-staged"
-          - "turbo"
-          - "typescript"
+          - '@types/*'
+          - 'eslint*'
+          - 'prettier*'
+          - '@commitlint/*'
+          - 'husky'
+          - 'lint-staged'
+          - 'turbo'
+          - 'typescript'
       production-dependencies:
-        dependency-type: "production"
+        dependency-type: 'production'
         patterns:
-          - "@nestjs/*"
-          - "@mikro-orm/*"
-          - "vue*"
-          - "react*"
+          - '@nestjs/*'
+          - '@mikro-orm/*'
+          - 'vue*'
+          - 'react*'
       testing-dependencies:
-        dependency-type: "development"
+        dependency-type: 'development'
         patterns:
-          - "jest*"
-          - "@testing-library/*"
-          - "vitest*"
-          - "cypress*"
+          - 'jest*'
+          - '@testing-library/*'
+          - 'vitest*'
+          - 'cypress*'
 
   # Enable version updates for GitHub Actions
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: 'github-actions'
+    directory: '/'
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "09:00"
+      interval: 'weekly'
+      day: 'monday'
+      time: '09:00'
     commit-message:
-      prefix: "ci:"
-      include: "scope"
+      prefix: 'ci:'
+      include: 'scope'

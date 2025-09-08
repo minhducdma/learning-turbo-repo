@@ -53,7 +53,7 @@ runs:
         echo "🧹 Cleaning build artifacts..."
         find . -name "dist" -type d -not -path "./node_modules/*" -exec rm -rf {} + 2>/dev/null || true
         find . -name "build" -type d -not -path "./node_modules/*" -exec rm -rf {} + 2>/dev/null || true
-        
+
         # Run linting
         if [ -n "${{ inputs.filter }}" ]; then
           pnpm turbo lint --filter="${{ inputs.filter }}"
@@ -96,7 +96,7 @@ runs:
         echo "" >> $GITHUB_STEP_SUMMARY
         echo "| Check | Status | Details |" >> $GITHUB_STEP_SUMMARY
         echo "|-------|--------|---------|" >> $GITHUB_STEP_SUMMARY
-        
+
         if [ "${{ inputs.skip-lint }}" != "true" ]; then
           if [ "${{ steps.lint.outcome }}" = "success" ]; then
             echo "| 🔍 Lint | ✅ Passed | No linting errors found |" >> $GITHUB_STEP_SUMMARY
@@ -106,7 +106,7 @@ runs:
         else
           echo "| 🔍 Lint | ⏭️ Skipped | Skipped by configuration |" >> $GITHUB_STEP_SUMMARY
         fi
-        
+
         if [ "${{ inputs.skip-format-check }}" != "true" ]; then
           if [ "${{ steps.format.outcome }}" = "success" ]; then
             echo "| 💅 Format | ✅ Passed | Code formatting is correct |" >> $GITHUB_STEP_SUMMARY
@@ -116,7 +116,7 @@ runs:
         else
           echo "| 💅 Format | ⏭️ Skipped | Skipped by configuration |" >> $GITHUB_STEP_SUMMARY
         fi
-        
+
         if [ "${{ inputs.skip-type-check }}" != "true" ]; then
           if [ "${{ steps.types.outcome }}" = "success" ]; then
             echo "| 🔎 Types | ✅ Passed | Type checking completed |" >> $GITHUB_STEP_SUMMARY
@@ -126,7 +126,7 @@ runs:
         else
           echo "| 🔎 Types | ⏭️ Skipped | Skipped by configuration |" >> $GITHUB_STEP_SUMMARY
         fi
-        
+
         echo "" >> $GITHUB_STEP_SUMMARY
         echo "### 📊 Workspace Info" >> $GITHUB_STEP_SUMMARY
         echo "- **Filter:** ${{ inputs.filter || 'All packages' }}" >> $GITHUB_STEP_SUMMARY

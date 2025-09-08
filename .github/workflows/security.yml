@@ -12,10 +12,10 @@ on:
         default: 'moderate'
         type: choice
         options:
-        - low
-        - moderate
-        - high
-        - critical
+          - low
+          - moderate
+          - high
+          - critical
       update_deps:
         description: 'Update outdated dependencies'
         required: false
@@ -26,7 +26,7 @@ jobs:
   security-audit:
     name: Security Audit
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -49,7 +49,7 @@ jobs:
         run: |
           echo "⬆️ Updating dependencies..."
           pnpm update --recursive
-          
+
       - name: Create security report
         run: |
           echo "## 🔒 Security Audit Report" >> $GITHUB_STEP_SUMMARY
@@ -103,7 +103,7 @@ jobs:
     name: Dependency Review
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4

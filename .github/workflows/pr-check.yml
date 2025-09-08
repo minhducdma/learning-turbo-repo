@@ -3,7 +3,7 @@ name: PR Quality Check
 on:
   pull_request:
     types: [opened, synchronize, reopened]
-    branches: [ main, develop ]
+    branches: [main, develop]
 
 jobs:
   changes:
@@ -34,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: changes
     if: needs.changes.outputs.has_changes
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -89,33 +89,33 @@ jobs:
     runs-on: ubuntu-latest
     needs: [changes, lint-affected]
     if: always()
-    
+
     steps:
       - name: Generate PR Summary
         id: summary
         run: |
           echo "## 📋 PR Quality Check Summary" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          
+
           PACKAGES_CHANGED="${{ needs.changes.outputs.packages }}"
           APPS_CHANGED="${{ needs.changes.outputs.apps }}"
           LINT_RESULT="${{ needs.lint-affected.result }}"
-          
+
           echo "### � Changed Areas" >> $GITHUB_STEP_SUMMARY
           if [ "$PACKAGES_CHANGED" = "true" ]; then
             echo "- Packages: ✅ Modified" >> $GITHUB_STEP_SUMMARY
           else
             echo "- Packages: ⏸️ No changes" >> $GITHUB_STEP_SUMMARY
           fi
-          
+
           if [ "$APPS_CHANGED" = "true" ]; then
             echo "- Apps: ✅ Modified" >> $GITHUB_STEP_SUMMARY
           else
             echo "- Apps: ⏸️ No changes" >> $GITHUB_STEP_SUMMARY
           fi
-          
+
           echo "" >> $GITHUB_STEP_SUMMARY
-          
+
           if [ "$PACKAGES_CHANGED" = "true" ] || [ "$APPS_CHANGED" = "true" ]; then
             echo "### 🔍 Quality Checks" >> $GITHUB_STEP_SUMMARY
             if [ "$LINT_RESULT" = "success" ]; then
@@ -131,7 +131,7 @@ jobs:
             echo "### ⏸️ No Quality Checks" >> $GITHUB_STEP_SUMMARY
             echo "No code changes detected in packages or apps." >> $GITHUB_STEP_SUMMARY
           fi
-          
+
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### 🚀 Next Steps" >> $GITHUB_STEP_SUMMARY
           if [ "$LINT_RESULT" = "success" ] || ([ "$PACKAGES_CHANGED" != "true" ] && [ "$APPS_CHANGED" != "true" ]); then
