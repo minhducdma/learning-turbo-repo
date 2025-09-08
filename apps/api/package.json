@@ -18,21 +18,23 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
-    "dev": "pnpm run start:dev"
+    "dev": "pnpm run start:dev",
+    "clean": "rm -rf dist node_modules/.cache"
   },
   "dependencies": {
     "@employee-management/db": "workspace:*",
+    "@employee-management/shared-types": "workspace:*",
     "@mikro-orm/nestjs": "^6.0.0",
     "@mikro-orm/postgresql": "^6.0.0",
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^4.0.2",
     "@nestjs/core": "^11.0.1",
     "@nestjs/platform-express": "^11.0.1",
-    "@nestjs/swagger": "^11.2.0",
+    "@scalar/nestjs-api-reference": "^0.5.14",
+    "js-yaml": "^4.1.0",
     "pg": "^8.11.5",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1",
-    "swagger-ui-express": "^5.0.1"
+    "rxjs": "^7.8.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",
@@ -43,6 +45,7 @@
     "@repo/eslint-config": "workspace:*",
     "@types/express": "^5.0.0",
     "@types/jest": "^30.0.0",
+    "@types/js-yaml": "^4.0.9",
     "@types/node": "^22.10.7",
     "@types/supertest": "^6.0.2",
     "eslint": "^9.18.0",

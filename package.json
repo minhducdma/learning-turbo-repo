@@ -3,13 +3,19 @@
   "private": true,
   "scripts": {
     "build": "turbo run build",
+    "build:verbose": "turbo run build --output-logs=full",
     "dev": "turbo run dev",
+    "dev:verbose": "turbo run dev --output-logs=full --log-order=grouped",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint -- --fix",
+    "lint:verbose": "turbo run lint --output-logs=full",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
     "test": "turbo run test",
+    "test:verbose": "turbo run test --output-logs=full",
+    "clean": "turbo run clean",
+    "reset": "pnpm clean && rm -rf node_modules && pnpm install",
     "postinstall": "turbo run build",
     "prepare": "husky",
     "commitlint": "commitlint --edit"
@@ -33,7 +39,7 @@
       "prettier --write"
     ],
     "packages/**/*.{js,ts,tsx}": [
-      "eslint --fix", 
+      "eslint --fix",
       "prettier --write"
     ],
     "*.{json,md}": [
