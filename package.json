@@ -9,8 +9,10 @@
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint -- --fix",
     "lint:verbose": "turbo run lint --output-logs=full",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "format:check": "prettier --check \"**/*.{ts,tsx,md}\"",
+    "format": "prettier --write \"**/*.{ts,vue,md,json,yaml,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,vue,md,json,yaml,yml}\"",
+    "format:staged": "prettier --write",
+    "lint:staged": "eslint --fix",
     "check-types": "turbo run check-types",
     "test": "turbo run test",
     "test:verbose": "turbo run test --output-logs=full",
@@ -34,16 +36,16 @@
     "node": ">=22"
   },
   "lint-staged": {
-    "apps/**/*.{js,ts,tsx}": [
-      "eslint --fix",
-      "prettier --write"
+    "apps/**/*.{js,ts,vue}": [
+      "pnpm lint:staged",
+      "pnpm format:staged"
     ],
-    "packages/**/*.{js,ts,tsx}": [
-      "eslint --fix",
-      "prettier --write"
+    "packages/**/*.{js,ts,vue}": [
+      "pnpm lint:staged",
+      "pnpm format:staged"
     ],
-    "*.{json,md}": [
-      "prettier --write"
+    "*.{json,md,yaml,yml}": [
+      "pnpm format:staged"
     ]
   }
 }
