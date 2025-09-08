@@ -4,6 +4,9 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
+  {
+    ignores: ['eslint.config.mjs', 'dist/**'],
+  },
   ...config,
   {
     languageOptions: {
@@ -16,8 +19,5 @@ export default tseslint.config(
         tsconfigRootDir: import.meta.dirname,
       },
     },
-  },
-  {
-    ignores: ['eslint.config.mjs'],
   },
 );

@@ -45,7 +45,4 @@ export const config = [
       '@typescript-eslint/no-unused-vars': 'warn',
     },
   },
-  {
-    ignores: ['dist/**', 'node_modules/**', '.turbo/**', 'coverage/**'],
-  },
 ];

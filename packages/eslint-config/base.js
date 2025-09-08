@@ -10,6 +10,9 @@ import tseslint from 'typescript-eslint';
  * @type {import("eslint").Linter.Config[]}
  * */
 export const config = [
+  {
+    ignores: ['dist/**', 'node_modules/**', '.turbo/**', 'coverage/**', 'build/**'],
+  },
   js.configs.recommended,
   eslintConfigPrettier,
   ...tseslint.configs.recommendedTypeChecked,
@@ -41,8 +44,5 @@ export const config = [
       '@typescript-eslint/no-unsafe-member-access': 'warn',
       '@typescript-eslint/no-unsafe-return': 'warn',
     },
-  },
-  {
-    ignores: ['dist/**', 'node_modules/**', '.turbo/**', 'coverage/**'],
   },
 ];
