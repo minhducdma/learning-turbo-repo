@@ -44,30 +44,17 @@ runs:
             ;;
         esac
 
-    - name: Create PR comment (if applicable)
+    - name: Create notification summary
       if: github.event_name == 'pull_request'
-      uses: actions/github-script@v7
-      with:
-        script: |
-          const status = '${{ inputs.status }}';
-          const emoji = process.env.EMOJI;
-          const title = '${{ inputs.title }}';
-          const message = '${{ inputs.message }}' || 'No additional details';
-          
-          const body = `${emoji} **${title}**
-          
-          ${message}
-          
-          **Workflow:** ${{ github.workflow }}
-          **Run:** ${{ github.run_id }}
-          **Commit:** ${{ github.sha }}`;
-          
-          github.rest.issues.createComment({
-            issue_number: context.issue.number,
-            owner: context.repo.owner,
-            repo: context.repo.repo,
-            body: body
-          });
+      shell: bash
+      run: |
+        echo "📢 **${{ inputs.title }}**" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "${{ inputs.message }}" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "**Workflow:** ${{ github.workflow }}" >> $GITHUB_STEP_SUMMARY
+        echo "**Run:** ${{ github.run_id }}" >> $GITHUB_STEP_SUMMARY
+        echo "**Status:** ${{ inputs.status }}" >> $GITHUB_STEP_SUMMARY
 
     - name: Send webhook notification
       if: inputs.webhook-url != ''

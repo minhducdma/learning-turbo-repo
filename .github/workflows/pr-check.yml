@@ -91,44 +91,51 @@ jobs:
     if: always()
     
     steps:
-      - name: Create PR Summary
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const changesJob = ${{ toJson(needs.changes) }};
-            const lintJob = ${{ toJson(needs.lint-affected) }};
-            
-            const hasPackageChanges = changesJob.outputs.packages === 'true';
-            const hasAppChanges = changesJob.outputs.apps === 'true';
-            const lintStatus = lintJob.result;
-            
-            let summary = '## 📋 PR Quality Check Summary\n\n';
-            summary += '### 📦 Changed Areas\n';
-            summary += `- Packages: ${hasPackageChanges ? '✅ Modified' : '⏸️ No changes'}\n`;
-            summary += `- Apps: ${hasAppChanges ? '✅ Modified' : '⏸️ No changes'}\n\n`;
-            
-            if (hasPackageChanges || hasAppChanges) {
-              summary += '### 🔍 Quality Checks\n';
-              summary += `- Status: ${lintStatus === 'success' ? '✅ Passed' : '❌ Failed'}\n`;
-              summary += '- Lint: Checked affected files\n';
-              summary += '- Format: Verified code formatting\n';
-              summary += '- Types: Type checking completed\n';
-              summary += '- Build: Compilation verified\n\n';
-            } else {
-              summary += '### ⏸️ No Quality Checks\n';
-              summary += 'No code changes detected in packages or apps.\n\n';
-            }
-            
-            summary += '### 🚀 Next Steps\n';
-            if (lintStatus === 'success' || (!hasPackageChanges && !hasAppChanges)) {
-              summary += '✅ This PR is ready for review!\n';
-            } else {
-              summary += '❌ Please fix the failing checks before requesting review.\n';
-            }
-            
-            github.rest.issues.createComment({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: summary
-            });
+      - name: Generate PR Summary
+        id: summary
+        run: |
+          echo "## 📋 PR Quality Check Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          PACKAGES_CHANGED="${{ needs.changes.outputs.packages }}"
+          APPS_CHANGED="${{ needs.changes.outputs.apps }}"
+          LINT_RESULT="${{ needs.lint-affected.result }}"
+          
+          echo "### � Changed Areas" >> $GITHUB_STEP_SUMMARY
+          if [ "$PACKAGES_CHANGED" = "true" ]; then
+            echo "- Packages: ✅ Modified" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "- Packages: ⏸️ No changes" >> $GITHUB_STEP_SUMMARY
+          fi
+          
+          if [ "$APPS_CHANGED" = "true" ]; then
+            echo "- Apps: ✅ Modified" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "- Apps: ⏸️ No changes" >> $GITHUB_STEP_SUMMARY
+          fi
+          
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          if [ "$PACKAGES_CHANGED" = "true" ] || [ "$APPS_CHANGED" = "true" ]; then
+            echo "### 🔍 Quality Checks" >> $GITHUB_STEP_SUMMARY
+            if [ "$LINT_RESULT" = "success" ]; then
+              echo "- Status: ✅ Passed" >> $GITHUB_STEP_SUMMARY
+            else
+              echo "- Status: ❌ Failed" >> $GITHUB_STEP_SUMMARY
+            fi
+            echo "- Lint: Checked affected files" >> $GITHUB_STEP_SUMMARY
+            echo "- Format: Verified code formatting" >> $GITHUB_STEP_SUMMARY
+            echo "- Types: Type checking completed" >> $GITHUB_STEP_SUMMARY
+            echo "- Build: Compilation verified" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "### ⏸️ No Quality Checks" >> $GITHUB_STEP_SUMMARY
+            echo "No code changes detected in packages or apps." >> $GITHUB_STEP_SUMMARY
+          fi
+          
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### 🚀 Next Steps" >> $GITHUB_STEP_SUMMARY
+          if [ "$LINT_RESULT" = "success" ] || ([ "$PACKAGES_CHANGED" != "true" ] && [ "$APPS_CHANGED" != "true" ]); then
+            echo "✅ This PR is ready for review!" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "❌ Please fix the failing checks before requesting review." >> $GITHUB_STEP_SUMMARY
+          fi
