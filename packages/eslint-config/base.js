@@ -10,9 +10,6 @@ import tseslint from 'typescript-eslint';
  * @type {import("eslint").Linter.Config[]}
  * */
 export const config = [
-  {
-    ignores: ['dist/**', 'node_modules/**', '.turbo/**', 'coverage/**', 'build/**'],
-  },
   js.configs.recommended,
   eslintConfigPrettier,
   ...tseslint.configs.recommendedTypeChecked,

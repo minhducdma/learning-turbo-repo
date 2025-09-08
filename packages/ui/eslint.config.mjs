@@ -2,8 +2,16 @@ import { config } from '@repo/eslint-config/vue';
 
 /** @type {import("eslint").Linter.Config[]} */
 export default [
+  // Global ignores must be first
   {
-    ignores: ['eslint.config.mjs', 'dist/**'],
+    ignores: [
+      '**/dist/**',
+      '**/build/**', 
+      '**/node_modules/**',
+      '**/coverage/**',
+      '**/.turbo/**',
+      'eslint.config.mjs'
+    ],
   },
   ...config,
   {

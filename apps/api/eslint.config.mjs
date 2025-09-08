@@ -4,8 +4,16 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
+  // Global ignores must be first
   {
-    ignores: ['eslint.config.mjs', 'dist/**'],
+    ignores: [
+      '**/dist/**',
+      '**/build/**', 
+      '**/node_modules/**',
+      '**/coverage/**',
+      '**/.turbo/**',
+      'eslint.config.mjs'
+    ],
   },
   ...config,
   {
