@@ -1,0 +1,134 @@
+name: PR Quality Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [ main, develop ]
+
+jobs:
+  changes:
+    name: Detect Changes
+    runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.changes.outputs.packages }}
+      apps: ${{ steps.changes.outputs.apps }}
+      has_changes: ${{ steps.changes.outputs.packages == 'true' || steps.changes.outputs.apps == 'true' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changes
+        uses: dorny/paths-filter@v3
+        id: changes
+        with:
+          filters: |
+            packages:
+              - 'packages/**'
+            apps:
+              - 'apps/**'
+
+  lint-affected:
+    name: Lint Affected Files
+    runs-on: ubuntu-latest
+    needs: changes
+    if: needs.changes.outputs.has_changes
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js and pnpm
+        uses: ./.github/actions/setup-node-pnpm
+
+      - name: Quality check for packages
+        if: needs.changes.outputs.packages == 'true'
+        uses: ./.github/actions/quality-check
+        with:
+          filter: './packages/*'
+
+      - name: Quality check for apps
+        if: needs.changes.outputs.apps == 'true'
+        uses: ./.github/actions/quality-check
+        with:
+          filter: './apps/*'
+
+      - name: Build affected packages
+        if: needs.changes.outputs.packages == 'true'
+        uses: ./.github/actions/build-packages
+        with:
+          filter: './packages/*'
+
+      - name: Build affected apps
+        if: needs.changes.outputs.apps == 'true'
+        uses: ./.github/actions/build-packages
+        with:
+          filter: './apps/*'
+
+      - name: Notify success
+        if: success()
+        uses: ./.github/actions/notify
+        with:
+          status: 'success'
+          title: 'PR Quality Check Passed'
+          message: 'All affected files passed linting and build checks.'
+
+      - name: Notify failure
+        if: failure()
+        uses: ./.github/actions/notify
+        with:
+          status: 'failure'
+          title: 'PR Quality Check Failed'
+          message: 'Some checks failed. Please fix the issues before merging.'
+
+  pr-summary:
+    name: PR Summary
+    runs-on: ubuntu-latest
+    needs: [changes, lint-affected]
+    if: always()
+    
+    steps:
+      - name: Create PR Summary
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const changesJob = ${{ toJson(needs.changes) }};
+            const lintJob = ${{ toJson(needs.lint-affected) }};
+            
+            const hasPackageChanges = changesJob.outputs.packages === 'true';
+            const hasAppChanges = changesJob.outputs.apps === 'true';
+            const lintStatus = lintJob.result;
+            
+            let summary = '## 📋 PR Quality Check Summary\n\n';
+            summary += '### 📦 Changed Areas\n';
+            summary += `- Packages: ${hasPackageChanges ? '✅ Modified' : '⏸️ No changes'}\n`;
+            summary += `- Apps: ${hasAppChanges ? '✅ Modified' : '⏸️ No changes'}\n\n`;
+            
+            if (hasPackageChanges || hasAppChanges) {
+              summary += '### 🔍 Quality Checks\n';
+              summary += `- Status: ${lintStatus === 'success' ? '✅ Passed' : '❌ Failed'}\n`;
+              summary += '- Lint: Checked affected files\n';
+              summary += '- Format: Verified code formatting\n';
+              summary += '- Types: Type checking completed\n';
+              summary += '- Build: Compilation verified\n\n';
+            } else {
+              summary += '### ⏸️ No Quality Checks\n';
+              summary += 'No code changes detected in packages or apps.\n\n';
+            }
+            
+            summary += '### 🚀 Next Steps\n';
+            if (lintStatus === 'success' || (!hasPackageChanges && !hasAppChanges)) {
+              summary += '✅ This PR is ready for review!\n';
+            } else {
+              summary += '❌ Please fix the failing checks before requesting review.\n';
+            }
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: summary
+            });

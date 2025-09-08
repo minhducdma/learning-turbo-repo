@@ -1,0 +1,122 @@
+name: Security & Dependencies
+
+on:
+  schedule:
+    # Run every Monday at 9:00 AM UTC
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+    inputs:
+      audit_level:
+        description: 'Audit level'
+        required: false
+        default: 'moderate'
+        type: choice
+        options:
+        - low
+        - moderate
+        - high
+        - critical
+      update_deps:
+        description: 'Update outdated dependencies'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  security-audit:
+    name: Security Audit
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js and pnpm
+        uses: ./.github/actions/setup-node-pnpm
+
+      - name: Run security audit
+        run: |
+          echo "🔒 Running security audit with level: ${{ inputs.audit_level || 'moderate' }}"
+          pnpm audit --audit-level ${{ inputs.audit_level || 'moderate' }}
+
+      - name: Check for outdated dependencies
+        run: |
+          echo "📦 Checking for outdated dependencies..."
+          pnpm outdated || true
+
+      - name: Update dependencies (if requested)
+        if: inputs.update_deps == true
+        run: |
+          echo "⬆️ Updating dependencies..."
+          pnpm update --recursive
+          
+      - name: Create security report
+        run: |
+          echo "## 🔒 Security Audit Report" >> $GITHUB_STEP_SUMMARY
+          echo "**Audit Level:** ${{ inputs.audit_level || 'moderate' }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Dependencies Updated:** ${{ inputs.update_deps || false }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Scan Date:** $(date)" >> $GITHUB_STEP_SUMMARY
+
+      - name: Notify security results
+        if: always()
+        uses: ./.github/actions/notify
+        with:
+          status: ${{ job.status }}
+          title: 'Security Audit Completed'
+          message: 'Security audit and dependency check completed. Check the summary for details.'
+
+  codeql:
+    name: CodeQL Analysis
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js and pnpm
+        uses: ./.github/actions/setup-node-pnpm
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript, typescript
+
+      - name: Build for CodeQL
+        uses: ./.github/actions/build-packages
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+
+      - name: Notify CodeQL results
+        if: always()
+        uses: ./.github/actions/notify
+        with:
+          status: ${{ job.status }}
+          title: 'CodeQL Analysis Completed'
+          message: 'Static code analysis completed. Check security tab for any findings.'
+
+  dependency-review:
+    name: Dependency Review
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Dependency Review
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: moderate
+
+      - name: Notify dependency review
+        if: always()
+        uses: ./.github/actions/notify
+        with:
+          status: ${{ job.status }}
+          title: 'Dependency Review Completed'
+          message: 'Dependency security review completed for this PR.'
