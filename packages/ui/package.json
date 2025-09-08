@@ -3,24 +3,24 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
-    "./*": "./src/*.tsx"
+    "./UiButton": "./src/UiButton.vue",
+    "./UiCard": "./src/UiCard.vue",
+    "./UiCode": "./src/UiCode.vue"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",
-    "generate:component": "turbo gen react-component",
-    "check-types": "tsc --noEmit"
+    "generate:component": "turbo gen vue-component",
+    "check-types": "vue-tsc --noEmit"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@types/node": "^22.15.3",
-    "@types/react": "19.1.0",
-    "@types/react-dom": "19.1.1",
     "eslint": "^9.33.0",
-    "typescript": "5.9.2"
+    "typescript": "5.9.2",
+    "vue-tsc": "^3.0.6"
   },
   "dependencies": {
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "vue": "^3.5.21"
   }
 }
