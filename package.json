@@ -35,12 +35,8 @@
     "node": ">=22"
   },
   "lint-staged": {
-    "apps/**/*.{js,ts,vue}": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "packages/**/*.{js,ts,vue}": [
-      "eslint --fix",
+    "{apps,packages}/**/*.{js,ts,vue}": [
+      "bash -c 'pnpm lint'",
       "prettier --write"
     ],
     "*.{json,md,yaml,yml}": [
