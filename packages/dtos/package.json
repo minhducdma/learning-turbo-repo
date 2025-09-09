@@ -1,0 +1,29 @@
+{
+  "name": "@employee-management/dtos",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "check-types": "tsc --noEmit",
+    "generate-schemas": "tsx scripts/generate-schemas.ts",
+    "lint": "eslint src/ scripts/ --max-warnings 0",
+    "lint:fix": "eslint src/ scripts/ --max-warnings 0 --fix"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "eslint": "^9.33.0",
+    "typescript": "^5.9.2",
+    "@types/node": "^24.3.1",
+    "tsx": "^4.20.5"
+  },
+  "dependencies": {
+    "change-case": "^5.4.4",
+    "json-refs": "^3.0.15",
+    "json-schema-to-zod": "^2.6.1",
+    "yaml": "^2.8.1",
+    "zod": "^4.1.5"
+  }
+}
