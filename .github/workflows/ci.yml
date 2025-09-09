@@ -104,9 +104,6 @@ jobs:
       - name: Setup Node.js and pnpm
         uses: ./.github/actions/setup-node-pnpm
 
-      - name: Build packages
-        uses: ./.github/actions/build-packages
-
       - name: Run tests
         run: pnpm test
         env:
