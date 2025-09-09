@@ -2,7 +2,7 @@ import { z } from 'zod';
 import {
   zCreateUserRequest,
   zCreateUserResponse,
-} from '../generated/schemas.gen';
+} from '../generated/schemas.gen.js';
 
 // Export schemas for POST /users endpoint
 export const CreateUserRequestSchema = zCreateUserRequest;

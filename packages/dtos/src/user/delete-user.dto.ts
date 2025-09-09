@@ -2,7 +2,7 @@ import { z } from 'zod';
 import {
   zDeleteUserQueryParams,
   zDeleteUserResponse,
-} from '../generated/schemas.gen';
+} from '../generated/schemas.gen.js';
 
 // Export schemas for DELETE /users/:id endpoint
 export const DeleteUserParamsSchema = zDeleteUserQueryParams;

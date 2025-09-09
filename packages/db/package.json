@@ -8,17 +8,16 @@
     "build": "tsc",
     "check-types": "tsc --noEmit",
     "lint": "eslint src/ --max-warnings 0",
-    "lint:fix": "eslint src/ --max-warnings 0 --fix",
-    "postinstall": "pnpm run build"
+    "lint:fix": "eslint src/ --max-warnings 0 --fix"
+  },
+  "dependencies": {
+    "@mikro-orm/core": "^6.0.0",
+    "@mikro-orm/postgresql": "^6.0.0"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "eslint": "^9.33.0",
     "typescript": "^5.9.2"
-  },
-  "peerDependencies": {
-    "@mikro-orm/core": "^6.0.0",
-    "@mikro-orm/postgresql": "^6.0.0"
   }
 }

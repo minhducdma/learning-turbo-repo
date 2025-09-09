@@ -2,7 +2,7 @@ import { z } from 'zod';
 import {
   zGetUserByIdQueryParams,
   zGetUserByIdResponse,
-} from '../generated/schemas.gen';
+} from '../generated/schemas.gen.js';
 
 // Export schemas for GET /users/:id endpoint
 export const GetUserByIdRequestSchema = zGetUserByIdQueryParams;

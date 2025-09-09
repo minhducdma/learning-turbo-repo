@@ -3,7 +3,7 @@ import {
   zUpdateUserQueryParams,
   zUpdateUserRequest,
   zUpdateUserResponse,
-} from '../generated/schemas.gen';
+} from '../generated/schemas.gen.js';
 
 // Export schemas for PUT/PATCH /users/:id endpoint
 export const UpdateUserBodySchema = zUpdateUserRequest;

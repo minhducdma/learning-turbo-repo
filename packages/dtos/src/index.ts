@@ -1,2 +1,2 @@
-export * from './generated/schemas.gen';
-export * from './user';
+export * from './generated/schemas.gen.js';
+export * from './user/index.js';

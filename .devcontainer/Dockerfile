@@ -18,12 +18,16 @@ COPY packages/eslint-config/package.json ./packages/eslint-config/
 COPY packages/typescript-config/package.json ./packages/typescript-config/
 COPY packages/db/package.json ./packages/db/
 COPY packages/ui/package.json ./packages/ui/
+COPY packages/dtos/package.json ./packages/dtos/
 
 # Install dependencies
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile --ignore-scripts
 
 # Copy source code
 COPY . .
+
+# Build packages after all code is copied
+RUN pnpm run build
 
 # Ensure node user owns everything
 RUN chown -R node:node /workspace /tmp/turbod
