@@ -36,11 +36,11 @@
   },
   "lint-staged": {
     "apps/**/*.{js,ts,vue}": [
-      "turbo run lint:fix --filter=./apps/*",
+      "eslint --fix",
       "prettier --write"
     ],
     "packages/**/*.{js,ts,vue}": [
-      "turbo run lint:fix --filter=./packages/*",
+      "eslint --fix",
       "prettier --write"
     ],
     "*.{json,md,yaml,yml}": [
