@@ -3,6 +3,7 @@ import { resolveRefs } from 'json-refs';
 import { JsonSchema, jsonSchemaToZod } from 'json-schema-to-zod';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { parse } from 'yaml';
 
@@ -45,8 +46,10 @@ interface IOpenApiSpec {
 }
 
 export const main = async (): Promise<void> => {
-  // Use __dirname for CommonJS compatibility
-  const openApiSpecsDir = path.resolve(__dirname, '../../..', 'specs');
+  const openApiSpecsDir = path.resolve(
+    fileURLToPath(new URL('../../..', import.meta.url)),
+    'specs'
+  );
   const specsPath = path.join(openApiSpecsDir, 'api.yaml');
   console.log(`⏳ Generating from ${specsPath}...`);
   const specs = parse(readFileSync(specsPath, 'utf8'));
@@ -236,8 +239,7 @@ export const main = async (): Promise<void> => {
 
   const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
   const result = printer.printFile(file);
-  // Use __dirname for CommonJS compatibility
-  const currentDir = __dirname;
+  const currentDir = path.dirname(fileURLToPath(import.meta.url));
   const filePath = path.join(currentDir, '../src/generated/schemas.gen.ts');
   const dirPath = path.dirname(filePath);
   mkdirSync(dirPath, { recursive: true });
@@ -246,8 +248,9 @@ export const main = async (): Promise<void> => {
     flag: 'w',
   });
   console.log(`🚀 Done! Your output is in  ${filePath}`);
-  main().catch((error: Error) => {
-    console.error('❌ Error generating Zod schemas:', error);
-    process.exit(1);
-  });
 };
+
+main().catch((error: Error) => {
+  console.error('❌ Error generating Zod schemas:', error);
+  process.exit(1);
+});
