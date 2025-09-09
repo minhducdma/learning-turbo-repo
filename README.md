@@ -74,7 +74,7 @@ learning-turbo-repo/
 │   └── typescript-config/      # Shared TypeScript configurations
 │       ├── base.json
 │       ├── nextjs.json
-│       └── react-library.json
+│       └── vue.json
 │
 ├── turbo.json                  # Turborepo configuration
 ├── pnpm-workspace.yaml         # pnpm workspace configuration
@@ -85,7 +85,7 @@ learning-turbo-repo/
 
 ### Prerequisites
 
-- **Node.js:** >=18.0.0
+- **Node.js:** >=20.0.0
 - **pnpm:** 9.0.0 (recommended package manager)
 
 ### Installation
