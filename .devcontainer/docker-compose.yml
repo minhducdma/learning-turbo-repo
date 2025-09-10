@@ -22,8 +22,9 @@ services:
     environment:
       - DB_HOST=db
       - DB_PORT=5432
-      - DB_USER=user
-      - DB_NAME=dev-employee-management
+      - DB_USER=postgres
+      - DB_NAME=dev_employee_management
+      - DB_PASSWORD=password
 
     # Keep the container running indefinitely so the editor can attach to it.
     command: sleep infinity
@@ -37,9 +38,9 @@ services:
     # Set environment variables for the database
     # Using 'trust' to allow password-less connections from the app service
     environment:
-      - POSTGRES_DB=dev-employee-management
-      - POSTGRES_USER=user
-      - POSTGRES_HOST_AUTH_METHOD=trust
+      - POSTGRES_DB=dev_employee_management
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
     # Connect the db service to the custom network
     networks:
       - dev-net

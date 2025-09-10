@@ -6,11 +6,11 @@ import { SeedManager } from '@mikro-orm/seeder';
 export default defineConfig({
   // Database connection
   driver: PostgreSqlDriver,
-  dbName: process.env.DB_NAME || 'employee_management',
-  host: process.env.DB_HOST || 'localhost',
+  dbName: process.env.DB_NAME,
+  host: process.env.DB_HOST,
   port: parseInt(process.env.DB_PORT || '5432', 10),
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'password',
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
 
   // Entity discovery
   entities: ['./dist/entities/**/*.js'],

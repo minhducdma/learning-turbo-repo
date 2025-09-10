@@ -128,11 +128,11 @@ pnpm dev
 ### Database Operations
 
 ```bash
-# Create new migration
-pnpm --filter @employee-management/db migration:create
-
 # Run pending migrations
 pnpm --filter @employee-management/db migration:up
+
+# Run seeder data (optional)
+pnpm --filter @employee-management/db seeder:run
 
 # Rollback last migration
 pnpm --filter @employee-management/db migration:down

@@ -9,7 +9,7 @@
     "clean": "rm -rf dist",
     "lint": "eslint src/ --ignore-pattern 'src/migrations/**' --max-warnings 0",
     "lint:fix": "eslint src/ --ignore-pattern 'src/migrations/**' --max-warnings 0 --fix",
-    "migration:create": "echo 'Please use: pnpm migration:create --name=<MigrationName>' && mikro-orm migration:create",
+    "migration:create": "mikro-orm migration:create",
     "migration:create:named": "mikro-orm migration:create --name",
     "migration:up": "mikro-orm migration:up",
     "migration:down": "mikro-orm migration:down",
