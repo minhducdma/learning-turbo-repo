@@ -7,18 +7,25 @@
   "scripts": {
     "build": "tsc",
     "clean": "rm -rf dist",
-    "lint": "eslint src/ --max-warnings 0",
-    "lint:fix": "eslint src/ --max-warnings 0 --fix",
-    "migration:create": "mikro-orm migration:create",
+    "lint": "eslint src/ --ignore-pattern 'src/migrations/**' --max-warnings 0",
+    "lint:fix": "eslint src/ --ignore-pattern 'src/migrations/**' --max-warnings 0 --fix",
+    "migration:create": "echo 'Please use: pnpm migration:create --name=<MigrationName>' && mikro-orm migration:create",
+    "migration:create:named": "mikro-orm migration:create --name",
     "migration:up": "mikro-orm migration:up",
     "migration:down": "mikro-orm migration:down",
-    "seeder:run": "mikro-orm seeder:run"
+    "migration:status": "mikro-orm migration:list",
+    "migration:fresh": "mikro-orm migration:fresh",
+    "seeder:run": "mikro-orm seeder:run",
+    "db:backup": "node src/scripts/backup-restore.js backup",
+    "db:restore": "node src/scripts/backup-restore.js restore",
+    "db:safe-migrate": "npm run db:backup && npm run migration:up"
   },
   "dependencies": {
     "@mikro-orm/core": "^6.0.0",
     "@mikro-orm/postgresql": "^6.0.0",
     "@mikro-orm/migrations": "^6.0.0",
-    "@mikro-orm/seeder": "^6.0.0"
+    "@mikro-orm/seeder": "^6.0.0",
+    "@mikro-orm/cli": "^6.0.0"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",

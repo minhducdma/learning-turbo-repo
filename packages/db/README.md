@@ -40,36 +40,36 @@ DB_PASSWORD=password
 
 ```bash
 # Build TypeScript
-npm run build
+pnpm run build
 
 # Check code style
-npm run lint
+pnpm run lint
 
 # Fix code style
-npm run lint:fix
+pnpm run lint:fix
 ```
 
 ### Migrations
 
 ```bash
-# Create new migration
-npm run migration:create
+# Create new migration with descriptive name
+pnpm run migration:create --name=CreateUsersTable
 
 # Run pending migrations
-npm run migration:up
+pnpm run migration:up
 
 # Rollback last migration
-npm run migration:down
+pnpm run migration:down
 ```
 
 ### Seeding
 
 ```bash
 # Run all seeders
-npm run seeder:run
+pnpm run seeder:run
 
 # Run specific seeder
-npm run seeder:run -- --class=UserSeeder
+pnpm run seeder:run -- --class=UserSeeder
 ```
 
 ## Usage in Apps
@@ -119,16 +119,18 @@ export class AppModule {}
    # Update src/index.ts to export it
    ```
 
-2. **Generate migration:**
+2. **Generate migration with descriptive name:**
 
    ```bash
-   npm run migration:create
+   pnpm run migration:create --name=CreateUsersTable
+   # or
+   pnpm run migration:create --name=AddEmailIndexToUsers
    ```
 
 3. **Run migration:**
 
    ```bash
-   npm run migration:up
+   pnpm run migration:up
    ```
 
 4. **Create seeder (optional):**
@@ -140,7 +142,7 @@ export class AppModule {}
 
 5. **Seed database:**
    ```bash
-   npm run seeder:run
+   pnpm run seeder:run
    ```
 
 ## Best Practices

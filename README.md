@@ -66,7 +66,7 @@ Create `.env` file in `packages/db/`:
 
 ```bash
 # packages/db/.env
-DB_NAME=employee_management
+DB_NAME=dev_employee_management
 DB_USER=postgres
 DB_PASSWORD=password
 DB_HOST=localhost
