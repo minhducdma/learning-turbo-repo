@@ -16,7 +16,7 @@
     "check-types": "turbo run check-types",
     "test": "turbo run test",
     "test:verbose": "turbo run test --output-logs=full",
-    "clean": "turbo run clean",
+    "clean": "rimraf -g **/.turbo **/dist **/node_modules && pnpm install",
     "reset": "pnpm clean && rm -rf node_modules && pnpm install",
     "prepare": "husky",
     "commitlint": "commitlint --edit"

@@ -6,7 +6,7 @@
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": ["dist/**", "build/**", "out/**"],
-      "env": ["DB_NAME", "DB_USER", "DB_HOST", "DB_PORT"]
+      "env": ["DB_NAME", "DB_USER", "DB_HOST", "DB_PORT", "DB_PASSWORD"]
     },
     "@repo/eslint-config#build": {
       "outputs": []
@@ -31,7 +31,7 @@
     "dev": {
       "cache": false,
       "persistent": true,
-      "env": ["DB_NAME", "DB_USER", "DB_HOST", "DB_PORT"]
+      "env": ["DB_NAME", "DB_USER", "DB_HOST", "DB_PORT", "DB_PASSWORD"]
     }
   }
 }

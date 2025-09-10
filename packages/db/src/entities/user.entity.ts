@@ -5,11 +5,15 @@ export class User {
   @PrimaryKey()
   id!: number;
 
-  @Property({ type: 'date' })
-  createdAt = new Date();
+  @Property({ type: 'datetime', defaultRaw: 'CURRENT_TIMESTAMP' })
+  createdAt?: Date = new Date();
 
-  @Property({ type: 'date', onUpdate: () => new Date() })
-  updatedAt = new Date();
+  @Property({
+    type: 'datetime',
+    defaultRaw: 'CURRENT_TIMESTAMP',
+    onUpdate: () => new Date(),
+  })
+  updatedAt?: Date = new Date();
 
   @Property()
   name!: string;

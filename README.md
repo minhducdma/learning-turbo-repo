@@ -1,216 +1,214 @@
 # Learning Turbo Repo 🚀
 
-A modern monorepo learning project built with Turborepo, featuring a Vue.js frontend, NestJS backend, and shared packages. This project demonstrates best practices for managing multiple applications and packages in a single repository with efficient build caching and task orchestration.
+> - A modern monorepo learning project built with Turborepo, featuring a Vue.js frontend, NestJS backend, and shared packages.
+> - This project is built using **NestJS** for the backend and **Vue.js** for the frontend.
+> - The monorepo structure is managed using **Turborepo** and **pnpm** for package management.
+> - The database is **PostgreSQL**, and the project is containerized using **Docker**.
+> - The project is set up with a **DevContainer** for a seamless development experience.
 
-## ✨ Features
+---
 
-- **Monorepo Architecture:** Powered by `Turborepo` with `pnpm` workspaces for efficient dependency management
-- **Frontend Application:** Modern Vue.js 3 application with Vue CLI
-- **Backend API:** Robust NestJS TypeScript API with built-in testing
-- **Database Integration:** MikroORM with PostgreSQL for type-safe database operations
-- **Shared Packages:** Reusable UI components, ESLint configurations, and TypeScript configs
-- **Build Optimization:** Turborepo caching for fast builds and task execution
-- **Code Quality:** Comprehensive linting and formatting with ESLint and Prettier
-- **Type Safety:** Full TypeScript support across all packages
+## 🚀 Quick Start
 
-## 🛠️ Tech Stack
+### ✅ Prerequisites
 
-### Core Technologies
+- [**Docker**](https://www.docker.com/)
+- **VSCode Editor** (with [Dev Container Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) installed)
 
-- **Monorepo:** [Turborepo](https://turbo.build/repo) + [pnpm](https://pnpm.io/)
-- **Backend:** [NestJS](https://nestjs.com/) + [TypeScript](https://www.typescriptlang.org/)
-- **Database:** [MikroORM](https://mikro-orm.io/) + [PostgreSQL](https://www.postgresql.org/)
-- **Frontend:** [Vue.js 3](https://vuejs.org/) + [Vue CLI](https://cli.vuejs.org/)
-- **UI Components:** [React](https://reactjs.org/) + [TypeScript](https://www.typescriptlang.org/)
+---
 
-### Development Tools
+## ⚙️ Getting Started with Dev Container
 
-- **Package Manager:** pnpm 9.0.0
-- **Build System:** Turborepo
-- **Code Quality:** ESLint + Prettier
-- **Testing:** Jest (NestJS)
-- **Type Checking:** TypeScript 5.9.2
+> All environment setup is automated using **DevContainer**.
+
+1. **Clone the repo**:
+
+   ```bash
+   git clone https://github.com/M2Vietnam/learning-turbo-repo.git
+   cd learning-turbo-repo
+   ```
+
+2. **Open in VSCode** (with Dev Container extension installed).
+
+3. **Reopen in Container** when prompted or from the command palette:
+
+   ```
+   Dev Containers: Reopen in Container
+   ```
+
+4. **Everything is set up**, including:
+   - **VSCode Editor** (with all the necessary extensions installed)
+   - **Node.js v22.16.0**
+   - **pnpm@9.12.0**
+   - **PostgreSQL 17.0** is ready to use with the following credentials:
+     - **Host:** `localhost`
+     - **Port:** `5432`
+     - **User:** `postgres`
+     - **Password:** `password`
+     - **Database:** `employee_management`
+   - [**Turbo CLI**](https://turbo.build/)
+   - [**Nest CLI**](https://docs.nestjs.com/cli/overview)
+   - [**MikroORM CLI**](https://mikro-orm.io/docs/installation)
+
+5. And **everything is auto-bootstrapped**, including:
+   - Project dependencies (`pnpm install`)
+   - Database schema and sample data are automatically set up.
+
+6. **Next steps**:
+   - Quick start with the `api` app: [docs](./apps/api/README.md)
+   - Quick start with the `web` app: [docs](./apps/web/README.md)
+
+---
+
+### 🛠️ Environment Configuration
+
+Create `.env` file in `packages/db/`:
+
+```bash
+# packages/db/.env
+DB_NAME=dev_employee_management
+DB_USER=postgres
+DB_PASSWORD=password
+DB_HOST=localhost
+DB_PORT=5432
+```
+
+### 🚀 Start Development
+
+```bash
+# Build database package first
+pnpm --filter @employee-management/db build
+
+# Run database migrations
+pnpm --filter @employee-management/db migration:up
+
+# Seed database with sample data
+pnpm --filter @employee-management/db seeder:run
+
+# Start all applications
+pnpm dev
+```
+
+**Applications will be available at:**
+
+- 🌐 **Frontend (Vue.js):** http://localhost:8080
+- 🚀 **Backend API (NestJS):** http://localhost:3000
 
 ## 📂 Project Structure
 
 ```
 learning-turbo-repo/
 ├── apps/
-│   ├── api/                    # NestJS backend application
-│   │   ├── src/
-│   │   │   ├── app.controller.ts
-│   │   │   ├── app.service.ts
-│   │   │   ├── app.module.ts
-│   │   │   └── main.ts
-│   │   ├── test/               # E2E tests
-│   │   └── package.json
-│   │
-│   └── web/                    # Vue.js frontend application
-│       ├── src/
-│       │   ├── components/
-│       │   ├── App.vue
-│       │   └── main.js
-│       ├── public/
-│       └── package.json
-│
+│   ├── api/                    # NestJS backend API
+│   └── web/                    # Vue.js frontend
 ├── packages/
-│   ├── ui/                     # Shared React UI components
-│   │   └── src/
-│   │       ├── button.tsx
-│   │       ├── card.tsx
-│   │       └── code.tsx
-│   │
-│   ├── db/                     # Database entities and configurations
-│   │   └── src/
-│   │       ├── index.ts
-│   │       └── entities/
-│   │           └── user.entity.ts    # MikroORM entities
-│   │
-│   ├── eslint-config/          # Shared ESLint configurations
-│   │   ├── base.js
-│   │   ├── next.js
-│   │   └── react-internal.js
-│   │
-│   └── typescript-config/      # Shared TypeScript configurations
-│       ├── base.json
-│       ├── nextjs.json
-│       └── vue.json
-│
-├── turbo.json                  # Turborepo configuration
-├── pnpm-workspace.yaml         # pnpm workspace configuration
-└── package.json                # Root package.json
+│   ├── db/                     # Database entities & migrations
+│   ├── dtos/                   # Shared data transfer objects
+│   ├── ui/                     # Shared React components
+│   ├── eslint-config/          # ESLint configurations
+│   └── typescript-config/      # TypeScript configurations
+└── turbo.json                  # Turborepo configuration
 ```
 
-## 🚀 Getting Started
+## �️ Development Commands
 
-### Prerequisites
-
-- **Node.js:** >=20.0.0
-- **pnpm:** 9.0.0 (recommended package manager)
-
-### Installation
-
-1. **Clone the repository:**
-
-   ```bash
-   git clone https://github.com/ducphamM2VN/learning-turbo-repo.git
-   cd learning-turbo-repo
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   pnpm install
-   ```
-
-## 🏃‍♂️ Development
-
-### Run All Applications
+### Run Individual Applications
 
 ```bash
-# Start all applications in development mode
-pnpm dev
-
-# Build all applications
-pnpm build
-
-# Run linting across all packages
-pnpm lint
-
-# Format code across all packages
-pnpm format
-
-# Type checking across all packages
-pnpm check-types
-```
-
-### Run Specific Applications
-
-```bash
-# Run only the Vue.js frontend
+# Frontend only
 pnpm --filter web dev
 
-# Run only the NestJS backend
+# Backend only
 pnpm --filter api start:dev
 
-# Build only the API
-pnpm --filter api build
-
-# Lint only the UI package
-pnpm --filter @repo/ui lint
+# Watch both apps
+pnpm dev
 ```
 
-### Available Scripts
-
-| Script             | Description                        |
-| ------------------ | ---------------------------------- |
-| `pnpm dev`         | Start all apps in development mode |
-| `pnpm build`       | Build all apps for production      |
-| `pnpm lint`        | Run ESLint across all packages     |
-| `pnpm format`      | Format code with Prettier          |
-| `pnpm check-types` | Run TypeScript type checking       |
-
-## 📦 Packages
-
-### Applications (`apps/`)
-
-- **`api`** - NestJS backend API with TypeScript
-- **`web`** - Vue.js 3 frontend application
-
-### Shared Packages (`packages/`)
-
-- **`@repo/ui`** - Shared React UI components
-- **`@repo/db`** - Database entities and utilities with MikroORM integration
-- **`@repo/eslint-config`** - ESLint configurations for different project types
-- **`@repo/typescript-config`** - TypeScript configurations
-
-## 🗄️ Database Integration
-
-This project uses [MikroORM](https://mikro-orm.io/) as the TypeScript ORM for database operations with PostgreSQL:
-
-### Features
-
-- **Type-safe Database Operations:** Full TypeScript support with compile-time type checking
-- **Entity Management:** Decorators-based entity definitions
-- **Auto Schema Sync:** Automatic database schema synchronization (development only)
-- **Migration Support:** Built-in migration system for production deployments
-- **Query Builder:** Powerful and intuitive query builder with type safety
-
-### Configuration
-
-The database configuration is centralized in the `@repo/db` package:
-
-- **Entities:** Located in `packages/db/src/entities/`
-- **Integration:** NestJS integration via `@mikro-orm/nestjs`
-- **Database:** PostgreSQL with connection configuration via environment variables
-
-### Environment Variables
+### Database Operations
 
 ```bash
-DB_NAME=your_database_name
-DB_USER=your_username
-DB_HOST=localhost
-DB_PORT=5432
+# Create new migration
+pnpm --filter @employee-management/db migration:create
+
+# Run pending migrations
+pnpm --filter @employee-management/db migration:up
+
+# Rollback last migration
+pnpm --filter @employee-management/db migration:down
+
+# Reset database with fresh data
+pnpm --filter @employee-management/db migration:fresh
+pnpm --filter @employee-management/db seeder:run
 ```
 
-## 🔧 Turborepo Configuration
+### Code Quality
 
-The project uses Turborepo for:
+```bash
+# Lint all packages
+pnpm lint
 
-- **Task Caching:** Intelligent caching of build outputs and task results
-- **Task Orchestration:** Parallel execution of tasks across packages
-- **Dependency Management:** Automatic task dependency resolution
+# Fix linting issues
+pnpm lint:fix
 
-Key tasks defined in `turbo.json`:
+# Fix format issues
+pnpm format
 
-- `build` - Build all applications with dependency awareness
-- `lint` - Run linting across all packages
-- `dev` - Start development servers
+# Type checking
+pnpm check-types
 
-## 🏗️ Architecture Decisions
+# Build all packages
+pnpm build
+```
 
-1. **Monorepo Structure:** Enables code sharing and consistent tooling across applications
-2. **Package Separation:** Clean separation of concerns with dedicated packages for configs and utilities
-3. **Build Optimization:** Turborepo caching reduces build times significantly
-4. **Type Safety:** Full TypeScript coverage ensures robust development experience
+### Database Connection Issues
+
+```bash
+# Check if PostgreSQL is running
+docker ps                           # Check all containers
+docker-compose ps                   # If using docker-compose
+
+# Check PostgreSQL connection from DevContainer
+pg_isready -h localhost -p 5432
+
+# Restart database
+docker restart postgres-dev         # For docker run
+docker-compose restart postgres     # For docker-compose
+
+# View PostgreSQL logs
+docker logs postgres-dev           # For docker run
+docker-compose logs postgres       # For docker-compose
+```
+
+### Port Conflicts
+
+- **Frontend (8080):** Change port in `apps/web/vue.config.js`
+- **Backend (3000):** Change port in `apps/api/src/main.ts`
+
+### Build Issues
+
+```bash
+# Clean and rebuild
+pnpm clean
+pnpm install
+pnpm build
+```
+
+## 🏗️ Tech Stack
+
+- **Monorepo:** Turborepo + pnpm workspaces
+- **Backend:** NestJS + TypeScript + MikroORM
+- **Database:** PostgreSQL
+- **Frontend:** Vue.js 3 + Vue CLI
+- **Shared:** TypeScript configs, ESLint configs, UI components
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create feature branch: `git checkout -b feature/amazing-feature`
+3. Make changes and test locally
+4. Commit changes: `git commit -m 'Add amazing feature'`
+5. Push to branch: `git push origin feature/amazing-feature`
+6. Open Pull Request
 
 **Happy Learning! 🎉**

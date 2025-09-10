@@ -12,6 +12,9 @@ export default [
     },
   },
   {
+    ignores: ['src/migrations/**/*', 'dist/migrations/**/*', 'migrations/**/*'],
+  },
+  {
     rules: {
       // Add any specific rules for the db package if needed
     },
