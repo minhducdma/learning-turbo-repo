@@ -5,6 +5,10 @@ on:
     types: [opened, synchronize, reopened]
     branches: [main, develop]
 
+permissions:
+  contents: read
+  pull-requests: read
+
 jobs:
   changes:
     name: Detect Changes
@@ -23,6 +27,7 @@ jobs:
         uses: dorny/paths-filter@v3
         id: changes
         with:
+          token: ${{ secrets.GITHUB_TOKEN }}
           filters: |
             packages:
               - 'packages/**'
