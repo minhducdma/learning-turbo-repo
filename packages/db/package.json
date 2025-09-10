@@ -6,13 +6,19 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc",
-    "check-types": "tsc --noEmit",
+    "clean": "rm -rf dist",
     "lint": "eslint src/ --max-warnings 0",
-    "lint:fix": "eslint src/ --max-warnings 0 --fix"
+    "lint:fix": "eslint src/ --max-warnings 0 --fix",
+    "migration:create": "mikro-orm migration:create",
+    "migration:up": "mikro-orm migration:up",
+    "migration:down": "mikro-orm migration:down",
+    "seeder:run": "mikro-orm seeder:run"
   },
   "dependencies": {
     "@mikro-orm/core": "^6.0.0",
-    "@mikro-orm/postgresql": "^6.0.0"
+    "@mikro-orm/postgresql": "^6.0.0",
+    "@mikro-orm/migrations": "^6.0.0",
+    "@mikro-orm/seeder": "^6.0.0"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",

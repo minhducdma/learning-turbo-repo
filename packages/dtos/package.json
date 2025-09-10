@@ -16,6 +16,7 @@
   "scripts": {
     "build": "tsc",
     "check-types": "tsc --noEmit",
+    "clean": "rm -rf dist",
     "generate-schemas": "tsx scripts/generate-schemas.ts",
     "lint": "eslint src/ scripts/ --max-warnings 0",
     "lint:fix": "eslint src/ scripts/ --max-warnings 0 --fix"
