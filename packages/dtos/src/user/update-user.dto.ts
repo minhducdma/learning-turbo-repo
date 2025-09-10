@@ -11,6 +11,5 @@ export const UpdateUserParamsSchema = zUpdateUserQueryParams;
 export const UpdateUserResponseSchema = zUpdateUserResponse;
 
 // Export types
-export type UpdateUserBody = z.infer<typeof UpdateUserBodySchema>;
-export type UpdateUserParams = z.infer<typeof UpdateUserParamsSchema>;
+export type UpdateUserRequest = z.infer<typeof UpdateUserBodySchema>;
 export type UpdateUserResponse = z.infer<typeof UpdateUserResponseSchema>;
