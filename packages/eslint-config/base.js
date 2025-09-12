@@ -42,4 +42,5 @@ export const config = [
       '@typescript-eslint/no-unsafe-return': 'warn',
     },
   },
+  { ignores: ['**/dist/**', '**/node_modules/**'] },
 ];
