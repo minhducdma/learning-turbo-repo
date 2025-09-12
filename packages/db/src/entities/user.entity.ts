@@ -20,4 +20,7 @@ export class User {
 
   @Property({ unique: true })
   email!: string;
+
+  @Property()
+  passwordHash!: string;
 }
