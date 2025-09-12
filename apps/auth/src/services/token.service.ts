@@ -1,5 +1,6 @@
 import { SignJWT } from 'jose';
-import { keyManager } from './key-manager';
+import { KeyManager } from '../services/key.manager';
+import { Injectable } from '@nestjs/common';
 
 interface TokenPayload {
   sub: string;
@@ -9,18 +10,21 @@ interface TokenPayload {
   [key: string]: any;
 }
 
-class TokenService {
+@Injectable()
+export class TokenService {
+  constructor(private readonly keyManager: KeyManager) {}
+
   async createToken(
     payload: TokenPayload,
     expiresIn: string = '1h'
   ): Promise<string> {
-    const { kid, privateKey } = keyManager.getSigningKey();
+    const { kid, privateKey } = this.keyManager.getSigningKey();
 
     const now = Math.floor(Date.now() / 1000);
     const exp = now + this.parseExpiration(expiresIn);
 
     const jwt = await new SignJWT({ ...payload })
-      .setProtectedHeader({ alg: 'RS256', kid }) // Sử dụng RS256 và thêm kid
+      .setProtectedHeader({ alg: 'RS256', kid })
       .setIssuedAt()
       .setExpirationTime(exp)
       .setIssuer('auth-service')
@@ -48,5 +52,3 @@ class TokenService {
     }
   }
 }
-
-export const tokenService = new TokenService();

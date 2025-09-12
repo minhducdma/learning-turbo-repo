@@ -1,5 +1,6 @@
-import { validateUser } from '@/data/users';
-import { tokenService } from './token-service';
+import { validateUser } from '../data/users';
+import { TokenService } from '../services/token.service';
+import { Injectable } from '@nestjs/common';
 
 interface LoginResult {
   success: boolean;
@@ -14,7 +15,10 @@ interface LoginResult {
   error?: string;
 }
 
-class AuthService {
+@Injectable()
+export class AuthService {
+  constructor(private readonly tokenService: TokenService) {}
+
   async login(username: string, password: string): Promise<LoginResult> {
     try {
       const user = await validateUser(username, password);
@@ -26,7 +30,7 @@ class AuthService {
         };
       }
 
-      const token = await tokenService.createToken({
+      const token = await this.tokenService.createToken({
         sub: user.id,
         username: user.username,
         email: user.email,
@@ -54,5 +58,3 @@ class AuthService {
     }
   }
 }
-
-export const authService = new AuthService();

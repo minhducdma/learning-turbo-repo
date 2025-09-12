@@ -1,8 +1,9 @@
-import { generateRsaKeyPair, publicKeyToJwk } from '@/utils/crypto';
+import { generateRsaKeyPair, publicKeyToJwk } from '../utils/crypto';
 import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
 import { v4 as uuidv4 } from 'uuid';
+import { Injectable } from '@nestjs/common';
 
 type CryptoKey = crypto.KeyObject;
 
@@ -20,7 +21,8 @@ interface SerializedKeyPair {
   createdAt: string;
 }
 
-class KeyManager {
+@Injectable()
+export class KeyManager {
   private keys: KeyPair[] = [];
   private readonly maxKeys: number = 5;
   private readonly rotationInterval: number = 24 * 60 * 60 * 1000; // 24 hours
@@ -152,5 +154,3 @@ class KeyManager {
     return { keys: jwks };
   }
 }
-
-export const keyManager = new KeyManager();
