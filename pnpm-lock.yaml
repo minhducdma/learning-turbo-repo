@@ -158,6 +158,12 @@ importers:
 
   apps/auth:
     dependencies:
+      '@employee-management/db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@employee-management/dtos':
+        specifier: workspace:*
+        version: link:../../packages/dtos
       '@nestjs/common':
         specifier: ^11.0.1
         version: 11.1.6(reflect-metadata@0.2.2)(rxjs@7.8.2)

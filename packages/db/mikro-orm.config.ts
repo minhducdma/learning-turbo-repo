@@ -15,7 +15,7 @@ export default defineConfig({
 
   // Entity discovery
   entities: [path.join(__dirname, 'src/entities/**/*.js')],
-  entitiesTs: [path.join(__dirname, '../src/entities/**/*.ts')],
+  entitiesTs: [path.join(__dirname, 'src/entities/**/*.ts')],
 
   // Extensions
   extensions: [Migrator, SeedManager],
@@ -24,7 +24,7 @@ export default defineConfig({
   migrations: {
     tableName: 'mikro_orm_migrations',
     path: path.join(__dirname, 'migrations'),
-    pathTs: path.join(__dirname, '../src/migrations'),
+    pathTs: path.join(__dirname, 'src/migrations'),
     glob: '!(*.d).{js,ts}',
     transactional: true,
     disableForeignKeys: true,
@@ -38,7 +38,7 @@ export default defineConfig({
   // Seeder configuration
   seeder: {
     path: path.join(__dirname, 'seeders'),
-    pathTs: path.join(__dirname, '../src/seeders'),
+    pathTs: path.join(__dirname, 'src/seeders'),
     defaultSeeder: 'DatabaseSeeder',
     glob: '!(*.d).{js,ts}',
     emit: 'ts',
