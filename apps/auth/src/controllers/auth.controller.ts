@@ -1,6 +1,12 @@
-import { Body, Controller, Get, HttpStatus, Post, Res } from '@nestjs/common';
-import { Response } from 'express';
-import { LoginDto } from '../dtos/login.dto';
+import type { LoginRequest, LoginResponse } from '@employee-management/dtos';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpException,
+  HttpStatus,
+  Post,
+} from '@nestjs/common';
 import { AuthService } from '../services/auth.service';
 import { KeyManager } from '../services/key.manager';
 
@@ -12,35 +18,28 @@ export class AuthController {
   ) {}
 
   @Post('login')
-  async login(@Body() body: LoginDto, @Res() res: any) {
-    const { username, password } = body;
+  async login(@Body() body: LoginRequest): Promise<LoginResponse> {
+    const { email, password } = body;
 
-    if (!username || !password) {
-      return res.status(HttpStatus.BAD_REQUEST).json({
-        success: false,
-        error: 'Username and password are required',
-      });
-    }
-
-    const result = await this.authService.login(username, password);
+    const result = await this.authService.login({ email, password });
 
     if (!result.success) {
-      return res.status(HttpStatus.UNAUTHORIZED).json(result);
+      throw new HttpException(result, HttpStatus.UNAUTHORIZED);
     }
 
-    res.json(result);
+    return result;
   }
 
   @Get('jwks')
-  async getJwks(@Res() res: any) {
+  async getJwks() {
     try {
-      const jwks = await this.keyManager.getJwks();
-      res.json(jwks);
+      return await this.keyManager.getJwks();
     } catch (error) {
       console.error('Error getting JWKS:', error);
-      res
-        .status(HttpStatus.INTERNAL_SERVER_ERROR)
-        .json({ error: 'Failed to get JWKS' });
+      throw new HttpException(
+        { error: 'Failed to get JWKS' },
+        HttpStatus.INTERNAL_SERVER_ERROR
+      );
     }
   }
 }
