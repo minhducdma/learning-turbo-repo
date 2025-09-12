@@ -17,7 +17,7 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand> {
       throw new ConflictException('User with this email already exists');
     }
 
-    const user = this.em.create(User, { name, email });
+    const user = this.em.create(User, { name, email, passwordHash: '' });
     await this.em.persistAndFlush(user);
     return user;
   }
