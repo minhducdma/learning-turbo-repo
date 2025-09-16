@@ -13,6 +13,7 @@ services:
     # Make the app service depend on the db service
     depends_on:
       - db
+      - redis
 
     # Connect the app service to the custom network
     networks:
@@ -25,6 +26,7 @@ services:
       - DB_USER=postgres
       - DB_NAME=dev_employee_management
       - DB_PASSWORD=password
+      - REDIS_URI=redis://redis:6379
 
     # Keep the container running indefinitely so the editor can attach to it.
     command: sleep infinity
@@ -62,10 +64,19 @@ services:
     depends_on:
       - db
 
+  redis:
+    image: redis:alpine
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    networks:
+      - dev-net
+
 # Define the named volume for data persistence
 volumes:
   postgres-data:
   pgadmin-data:
+  redis-data:
 
 # Define the custom network
 networks:

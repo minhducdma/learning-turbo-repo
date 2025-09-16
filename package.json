@@ -44,5 +44,10 @@
     "*.{json,md,yaml,yml}": [
       "prettier --write"
     ]
+  },
+  "dependencies": {
+    "@types/jsonwebtoken": "^9.0.10",
+    "ioredis": "^5.7.0",
+    "jsonwebtoken": "^9.0.2"
   }
 }
