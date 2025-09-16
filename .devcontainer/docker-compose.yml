@@ -26,8 +26,7 @@ services:
       - DB_USER=postgres
       - DB_NAME=dev_employee_management
       - DB_PASSWORD=password
-      - REDIS_HOST=redis
-      - REDIS_PORT=6379
+      - REDIS_URI=redis://redis:6379
 
     # Keep the container running indefinitely so the editor can attach to it.
     command: sleep infinity

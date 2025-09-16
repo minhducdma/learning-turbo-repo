@@ -84,7 +84,7 @@ importers:
         specifier: ^0.5.14
         version: 0.5.14
       ioredis:
-        specifier: ^5.0.0
+        specifier: ^5.7.0
         version: 5.7.0
       js-yaml:
         specifier: ^4.1.0

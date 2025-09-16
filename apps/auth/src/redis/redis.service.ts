@@ -5,10 +5,7 @@ import Redis from 'ioredis';
 @Injectable()
 export class RedisService extends Redis implements OnModuleDestroy {
   constructor(configService: ConfigService) {
-    super({
-      host: configService.get<string>('REDIS_HOST'),
-      port: configService.get<number>('REDIS_PORT'),
-    });
+    super(configService.get<string>('REDIS_URI') as string);
   }
 
   onModuleDestroy() {
