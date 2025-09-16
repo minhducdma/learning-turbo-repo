@@ -5,13 +5,16 @@ import { InjectRepository } from '@mikro-orm/nestjs';
 import { Injectable } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { TokenService } from '../services/token.service';
+import { RedisService } from '../redis/redis.service';
+import { JwtPayload, decode } from 'jsonwebtoken';
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly tokenService: TokenService,
     @InjectRepository(User)
-    private readonly userRepository: EntityRepository<User>
+    private readonly userRepository: EntityRepository<User>,
+    private readonly redisService: RedisService
   ) {}
 
   async login(body: LoginRequest): Promise<LoginResponse> {
@@ -61,6 +64,18 @@ export class AuthService {
         success: false,
         error: 'Authentication failed',
       } as LoginResponse;
+    }
+  }
+
+  async logout(token: string): Promise<void> {
+    const decodedToken = decode(token) as JwtPayload;
+    if (decodedToken && decodedToken.exp) {
+      const expiration = decodedToken.exp;
+      const now = Math.floor(Date.now() / 1000);
+      const ttl = expiration - now;
+      if (ttl > 0) {
+        await this.redisService.set(`bl_${token}`, 'true', 'EX', ttl);
+      }
     }
   }
 }
