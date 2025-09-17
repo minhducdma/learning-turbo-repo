@@ -29,6 +29,9 @@ COPY . .
 # Build packages after all code is copied
 RUN pnpm run build
 
+# Install Redis server
+RUN apt-get update && apt-get install -y redis-server && rm -rf /var/lib/apt/lists/*
+
 # Ensure node user owns everything
 RUN chown -R node:node /workspace /tmp/turbod
 

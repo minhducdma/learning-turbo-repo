@@ -6,13 +6,18 @@ info:
 
     ## Features
     - User management (CRUD operations)
+    - Authentication and authorization
     - Clean and simple endpoints
     - RESTful design principles
 
+    ## Services
+    - **User Management**: Port 3001 - Handles user CRUD operations
+    - **Authentication**: Port 3002 - Handles login/logout
+
     ## Getting Started
-    1. All endpoints return JSON responses
-    2. Use appropriate HTTP methods (GET, POST, PUT, DELETE)
-    3. Include proper error handling
+    1. **Login** at port 3002: `POST http://localhost:3002/auth/login`
+    2. **Use token** for protected endpoints with `Authorization: Bearer <token>`
+    3. **Manage users** at port 3001: `GET http://localhost:3001/users`
 
   version: 1.0.0
   contact:
@@ -25,32 +30,42 @@ info:
 
 servers:
   - url: http://localhost:3001
-    description: Local development server
+    description: User Management Service (Local development)
+  - url: http://localhost:3002
+    description: Auth Service (Local development)
   - url: https://api.example.com
     description: Production server
+  - url: https://auth.example.com
+    description: Production auth server
 
 tags:
   - name: app
     description: Application health and info endpoints
   - name: users
-    description: User management operations
+    description: User management operations (Port 3001)
+  - name: auth
+    description: Authentication operations (Port 3002)
 
 paths:
+  # Health checks
   /:
     get:
+      servers:
+        - url: http://localhost:3001
+          description: User Management Service
       tags:
         - app
-      summary: Health check
-      description: Returns a simple hello world message to verify the API is running
+      summary: Health check (User Service)
+      description: Returns a simple hello world message to verify User Service is running
       operationId: getHello
       responses:
         '200':
-          description: API is running successfully
+          description: User Service is running successfully
           content:
             text/plain:
               schema:
                 type: string
-                example: 'Hello World!'
+                example: 'User Management Service is running!'
         '500':
           description: Internal server error
           content:
@@ -58,13 +73,19 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
+  # User Management Endpoints (Port 3001)
   /users:
     get:
+      servers:
+        - url: http://localhost:3001
+          description: User Management Service
       tags:
         - users
       summary: Get all users
       description: Retrieve a paginated list of all users in the system
       operationId: getAllUsers
+      security:
+        - bearerAuth: []
       parameters:
         - name: page
           in: query
@@ -83,15 +104,22 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+        - name: search
+          in: query
+          description: Search users by name or email
+          required: false
+          schema:
+            type: string
+            maxLength: 100
       responses:
         '200':
           description: List of users retrieved successfully
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/UserResponse'
+                $ref: '#/components/schemas/PaginatedUsersResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
         '500':
           description: Internal server error
           content:
@@ -100,11 +128,16 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
 
     post:
+      servers:
+        - url: http://localhost:3001
+          description: User Management Service
       tags:
         - users
       summary: Create a new user
       description: Create a new user with the provided information
       operationId: createUser
+      security:
+        - bearerAuth: []
       requestBody:
         required: true
         description: User data for creation
@@ -125,6 +158,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ValidationErrorResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
         '409':
           description: User with this email already exists
           content:
@@ -140,11 +175,16 @@ paths:
 
   /users/{id}:
     get:
+      servers:
+        - url: http://localhost:3001
+          description: User Management Service
       tags:
         - users
       summary: Get user by ID
       description: Retrieve a specific user by their unique identifier
       operationId: getUserById
+      security:
+        - bearerAuth: []
       parameters:
         - name: id
           in: path
@@ -168,6 +208,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
         '404':
           description: User not found
           content:
@@ -182,11 +224,16 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
 
     put:
+      servers:
+        - url: http://localhost:3001
+          description: User Management Service
       tags:
         - users
       summary: Update user
       description: Update an existing user with new information
       operationId: updateUser
+      security:
+        - bearerAuth: []
       parameters:
         - name: id
           in: path
@@ -216,6 +263,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ValidationErrorResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
         '404':
           description: User not found
           content:
@@ -230,11 +279,16 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
 
     delete:
+      servers:
+        - url: http://localhost:3001
+          description: User Management Service
       tags:
         - users
       summary: Delete user
       description: Remove a user from the system permanently
       operationId: deleteUser
+      security:
+        - bearerAuth: []
       parameters:
         - name: id
           in: path
@@ -251,6 +305,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeleteResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
         '404':
           description: User not found
           content:
@@ -264,13 +320,228 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
+  # Authentication Endpoints (Port 3002)
+  /auth/login:
+    post:
+      servers:
+        - url: http://localhost:3002
+          description: Auth Service
+      tags:
+        - auth
+      summary: User login
+      description: Authenticate user with email and password to receive JWT tokens
+      operationId: loginUser
+      requestBody:
+        required: true
+        description: User login credentials
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login successful - returns access token and user information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '400':
+          description: Invalid input data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                statusCode: 401
+                message: 'Invalid credentials'
+                error: 'Email or password is incorrect'
+                timestamp: '2023-01-01T12:00:00.000Z'
+                path: '/auth/login'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/logout:
+    post:
+      servers:
+        - url: http://localhost:3002
+          description: Auth Service
+      tags:
+        - auth
+      summary: User logout
+      description: Logout the currently authenticated user and invalidate their tokens
+      operationId: logoutUser
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Logout successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogoutResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/me:
+    get:
+      servers:
+        - url: http://localhost:3002
+          description: Auth Service
+      tags:
+        - auth
+      summary: Get current user profile
+      description: Get the profile of the currently authenticated user
+      operationId: getCurrentUser
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Current user profile retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
       bearerFormat: JWT
+      description: JWT token obtained from /auth/login endpoint (Port 3002)
+
+  responses:
+    UnauthorizedError:
+      description: Authentication information is missing or invalid
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            statusCode: 401
+            message: 'Unauthorized'
+            error: 'Invalid or missing authentication token'
+            timestamp: '2023-01-01T12:00:00.000Z'
+            path: '/users'
+
   schemas:
+    # Auth Schemas
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          description: User's email address
+          example: 'john.doe@example.com'
+          maxLength: 255
+        password:
+          type: string
+          description: User's password
+          example: 'SecurePassword123!'
+          minLength: 8
+          maxLength: 255
+
+    LoginResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+          description: JWT access token for authentication
+          example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
+        refreshToken:
+          type: string
+          description: JWT refresh token
+          example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
+        tokenType:
+          type: string
+          description: Type of the token
+          example: 'Bearer'
+          default: 'Bearer'
+        expiresIn:
+          type: integer
+          description: Access token expiration time in seconds
+          example: 3600
+        user:
+          $ref: '#/components/schemas/UserProfile'
+
+    LogoutResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          description: Logout confirmation message
+          example: 'Successfully logged out'
+
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: The unique identifier of the user
+          example: 1
+        name:
+          type: string
+          description: The full name of the user
+          example: 'John Doe'
+        email:
+          type: string
+          format: email
+          description: The email address of the user
+          example: 'john.doe@example.com'
+        role:
+          type: string
+          description: User role in the system
+          example: 'admin'
+          enum:
+            - admin
+            - user
+            - manager
+        lastLoginAt:
+          type: string
+          format: date-time
+          description: The date and time of the user's last login
+          example: '2023-01-01T10:30:00.000Z'
+        createdAt:
+          type: string
+          format: date-time
+          description: The date and time when the user was created
+          example: '2023-01-01T00:00:00.000Z'
+        updatedAt:
+          type: string
+          format: date-time
+          description: The date and time when the user was last updated
+          example: '2023-01-01T12:30:00.000Z'
+
+    # User Management Schemas
     CreateUserRequest:
       type: object
       required:
@@ -334,6 +605,33 @@ components:
           description: The date and time when the user was last updated
           example: '2023-01-01T12:30:00.000Z'
 
+    PaginatedUsersResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserResponse'
+        pagination:
+          type: object
+          properties:
+            page:
+              type: integer
+              description: Current page number
+              example: 1
+            limit:
+              type: integer
+              description: Number of items per page
+              example: 10
+            total:
+              type: integer
+              description: Total number of users
+              example: 150
+            totalPages:
+              type: integer
+              description: Total number of pages
+              example: 15
+
     DeleteResponse:
       type: object
       properties:
@@ -342,6 +640,7 @@ components:
           description: Confirmation message for successful deletion
           example: 'User with ID 1 deleted successfully'
 
+    # Common Error Schemas
     ErrorResponse:
       type: object
       properties:

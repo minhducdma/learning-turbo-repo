@@ -7,7 +7,7 @@
     "start": "nest start",
     "start:dev": "nest start --watch",
     "lint": "eslint src/",
-    "dev": "pnpm run start:dev"
+    "dev": "redis-server & pnpm run start:dev"
   },
   "dependencies": {
     "@employee-management/db": "workspace:*",
