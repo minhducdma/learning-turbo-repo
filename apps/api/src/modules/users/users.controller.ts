@@ -15,6 +15,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
+import { Cacheable } from 'src/infrastructures/redis/decorators/cache.decorator';
 import { CreateUserCommand } from './commands/impl/create-user.command';
 import { DeleteUserCommand } from './commands/impl/delete-user.command';
 import { UpdateUserCommand } from './commands/impl/update-user.command';
@@ -34,6 +35,7 @@ export class UsersController {
   }
 
   @Get()
+  @Cacheable()
   async findAll(
     @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
     @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,

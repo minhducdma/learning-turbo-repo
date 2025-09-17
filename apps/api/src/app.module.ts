@@ -6,7 +6,8 @@ import { CqrsModule } from '@nestjs/cqrs';
 import { ThrottlerGuard } from '@nestjs/throttler';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ThrottlerConfigModule } from './common/throttler/throttler-config.module';
+import { RedisModule } from './infrastructures/redis/redis.module';
+import { ThrottlerConfigModule } from './infrastructures/throttler/throttler-config.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
 import { UsersModule } from './modules/users/users.module';
@@ -20,6 +21,7 @@ import { UsersModule } from './modules/users/users.module';
     CqrsModule,
     UsersModule,
     AuthModule,
+    RedisModule,
     ThrottlerConfigModule,
   ],
   controllers: [AppController],

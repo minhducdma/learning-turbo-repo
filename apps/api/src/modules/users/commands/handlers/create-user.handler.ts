@@ -1,12 +1,19 @@
 import { User } from '@employee-management/db';
 import { EntityManager } from '@mikro-orm/core';
-import { ConflictException } from '@nestjs/common';
+import { ConflictException, Inject } from '@nestjs/common';
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
+import {
+  type IRedisService,
+  REDIS_SERVICE_TOKEN,
+} from 'src/infrastructures/redis/interfaces/redis.service.interface';
 import { CreateUserCommand } from '../impl/create-user.command';
 
 @CommandHandler(CreateUserCommand)
 export class CreateUserHandler implements ICommandHandler<CreateUserCommand> {
-  constructor(private readonly em: EntityManager) {}
+  constructor(
+    private readonly em: EntityManager,
+    @Inject(REDIS_SERVICE_TOKEN) private readonly redisService: IRedisService,
+  ) {}
 
   async execute(command: CreateUserCommand): Promise<User> {
     const { createUserDto } = command;
@@ -19,6 +26,7 @@ export class CreateUserHandler implements ICommandHandler<CreateUserCommand> {
 
     const user = this.em.create(User, { name, email, passwordHash: '' });
     await this.em.persistAndFlush(user);
+    await this.redisService.deleteByPattern('users*');
     return user;
   }
 }
