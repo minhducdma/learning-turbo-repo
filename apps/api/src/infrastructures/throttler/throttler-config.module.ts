@@ -2,15 +2,18 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { RedisModule } from '../redis/redis.module';
-import { RedisService } from '../redis/redis.service';
+import {
+  REDIS_SERVICE_TOKEN,
+  type IRedisService,
+} from '../redis/redis.service.interface';
 import { RedisThrottlerStorageService } from './redis-throttler-storage.service';
 
 @Module({
   imports: [
     ThrottlerModule.forRootAsync({
       imports: [RedisModule, ConfigModule],
-      inject: [ConfigService, RedisService],
-      useFactory: (config: ConfigService, redisService: RedisService) => ({
+      inject: [ConfigService, REDIS_SERVICE_TOKEN],
+      useFactory: (config: ConfigService, redisService: IRedisService) => ({
         throttlers: [
           {
             name: 'short',

@@ -1,6 +1,9 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { ThrottlerStorage } from '@nestjs/throttler';
-import { RedisService } from '../redis/redis.service';
+import {
+  REDIS_SERVICE_TOKEN,
+  type IRedisService,
+} from '../redis/redis.service.interface';
 
 /**
  * Custom Redis storage for NestJS Throttler
@@ -10,7 +13,9 @@ import { RedisService } from '../redis/redis.service';
 export class RedisThrottlerStorageService implements ThrottlerStorage {
   private readonly logger = new Logger(RedisThrottlerStorageService.name);
 
-  constructor(private readonly redisService: RedisService) {}
+  constructor(
+    @Inject(REDIS_SERVICE_TOKEN) private readonly redisService: IRedisService,
+  ) {}
 
   /**
    * Increment throttle counter for a given key
