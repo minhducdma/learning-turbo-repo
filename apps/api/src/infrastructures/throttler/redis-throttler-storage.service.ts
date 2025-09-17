@@ -3,7 +3,7 @@ import { ThrottlerStorage } from '@nestjs/throttler';
 import {
   REDIS_SERVICE_TOKEN,
   type IRedisService,
-} from '../redis/redis.service.interface';
+} from '../redis/interfaces/redis.service.interface';
 
 /**
  * Custom Redis storage for NestJS Throttler

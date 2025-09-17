@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
-import { RedisModule } from '../redis/redis.module';
 import {
   REDIS_SERVICE_TOKEN,
   type IRedisService,
-} from '../redis/redis.service.interface';
+} from '../redis/interfaces/redis.service.interface';
+import { RedisModule } from '../redis/redis.module';
 import { RedisThrottlerStorageService } from './redis-throttler-storage.service';
 
 @Module({
@@ -18,8 +18,8 @@ import { RedisThrottlerStorageService } from './redis-throttler-storage.service'
           {
             name: 'short',
             ttl: 1000, // 1 second
-            limit: 5,
-            blockDuration: 3000, // 3 seconds
+            limit: 3,
+            blockDuration: 5000, // 5 seconds
           },
           {
             name: 'medium',
