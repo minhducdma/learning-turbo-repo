@@ -1,7 +1,7 @@
 FROM mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm
 
 # Install global packages
-RUN npm install -g pnpm@latest turbo@latest
+RUN npm install -g pnpm@latest turbo@latest @google/gemini-cli
 
 # Create necessary directories for turbo
 RUN mkdir -p /tmp/turbod && chmod 777 /tmp/turbod

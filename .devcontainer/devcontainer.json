@@ -9,7 +9,8 @@
       "installZsh": "false",
       "installOhMyZsh": "false",
       "configureSshAgent": "true"
-    }
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2.12.4": {}
   },
 
   "forwardPorts": [3000, 8080, 5050],
@@ -29,9 +30,27 @@
         "terminal.integrated.defaultProfile.linux": "bash",
         "turbo.useLocalTurbo": false,
         "turbo.path": "/usr/local/bin/turbo"
+      },
+      "mcp": {
+        "servers": {
+          "github": {
+            "command": "docker",
+            "args": [
+              "run",
+              "-i",
+              "--rm",
+              "-e",
+              "GITHUB_PERSONAL_ACCESS_TOKEN=${env:GITHUB_PERSONAL_ACCESS_TOKEN}",
+              "ghcr.io/github/github-mcp-server"
+            ]
+          }
+        }
       }
     }
   },
 
-  "remoteUser": "node"
+  "remoteUser": "node",
+  "containerEnv": {
+    "GITHUB_PERSONAL_ACCESS_TOKEN": "${localEnv:GITHUB_PERSONAL_ACCESS_TOKEN}"
+  }
 }
