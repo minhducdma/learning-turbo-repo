@@ -33,9 +33,29 @@ body:
     id: repeatability
     attributes:
       label: REPEATABILITY | 再現確率
-      description: 問題が常に発生するのか、断続的に発生するのかを記載します。例として100%, 10回に2,3回など明確な再現頻度を書きます。
+      description: '問題が常に発生するのか、断続的に発生するのかを記載します。(例: 100%, 10回に2,3回など)'
   - type: textarea
     id: notes
     attributes:
       label: ADDITIONAL INFO | 追加情報
       description: バグの調査や修正に役立つと思われる補足情報を記載します。関連チケット、ログ情報、原因推測などを自由に追加します。
+  - type: textarea
+    id: root-cause
+    attributes:
+      label: Root Cause - 原因
+      description: 'バグの根本原因を記述します。'
+  - type: textarea
+    id: how-to-fix
+    attributes:
+      label: How to fix - 対策
+      description: 'バグを修正するための具体的な手順やコードの変更点を記述します。'
+  - type: input
+    id: estimate-time
+    attributes:
+      label: Estimate Time - 見積もり時間
+      description: 'このバグ修正にかかる時間の見積もりを記入します。(例: 2h, 1d, 3p)'
+  - type: input
+    id: actual-time
+    attributes:
+      label: Actual Time - 実績時間
+      description: 'このバグ修正に実際にかった時間を記入します。(例: 2h, 1d, 3p)'

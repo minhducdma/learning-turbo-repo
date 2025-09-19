@@ -34,6 +34,16 @@ body:
     attributes:
       label: Impact scope - スコープ
       description: この機能追加や変更が影響を及ぼす範囲を明確にします。影響範囲がシステム内のどの部分に及ぶか、他システムや業務プロセスへの影響も含めて具体的に記載します。
+  - type: input
+    id: estimate-time
+    attributes:
+      label: Estimate Time - 見積もり時間
+      description: 'このストーリーの完了にかかる時間の見積もりを記入します。(例: 2h, 1d, 3p)'
+  - type: input
+    id: actual-time
+    attributes:
+      label: Actual Time - 実績時間
+      description: 'このストーリーの完了に実際にかった時間を記入します。(例: 2h, 1d, 3p)'
   - type: markdown
     attributes:
       value: '## Test acceptance - 完了定義'
