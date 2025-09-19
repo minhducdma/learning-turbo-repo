@@ -1,0 +1,42 @@
+name: 🪲 Bug Report
+description: 修正が必要な問題を報告します
+labels:
+  - bug
+  - needs triage
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: STEPS TO REPRODUCE | 再現手段
+      description: バグが発生するまでの具体的な手順を、誰でも再現できるように明確に書きます。環境や画面、入力するデータなどを順番に記載します。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: EXPECTED RESULT | 期待される結果
+      description: 本来期待される正しい挙動や結果を明確に記載します。
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: ACTUAL RESULT | 実際の結果
+      description: 現実に起きている挙動や問題を具体的に記載します。実際の結果やエラーメッセージ、スクリーンショットなどを添付することが推奨されます。
+    validations:
+      required: true
+  - type: textarea
+    id: preconditions
+    attributes:
+      label: PRECONDITIONS | 前提条件
+      description: バグが発生するための前提条件や環境を記載します。特定のデータ状態、設定、環境条件（テスト環境、ブラウザやデバイスなど）を明確にします。
+  - type: textarea
+    id: repeatability
+    attributes:
+      label: REPEATABILITY | 再現確率
+      description: 問題が常に発生するのか、断続的に発生するのかを記載します。例として100%, 10回に2,3回など明確な再現頻度を書きます。
+  - type: textarea
+    id: notes
+    attributes:
+      label: ADDITIONAL INFO | 追加情報
+      description: バグの調査や修正に役立つと思われる補足情報を記載します。関連チケット、ログ情報、原因推測などを自由に追加します。
