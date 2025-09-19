@@ -2,7 +2,6 @@ name: 🪲 Bug Report
 description: 修正が必要な問題を報告します
 labels:
   - bug
-  - needs triage
 body:
   - type: textarea
     id: steps

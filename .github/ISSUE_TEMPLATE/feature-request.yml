@@ -1,8 +1,7 @@
 name: ✨ Feature Request
 description: 新しい機能の追加や既存機能の改善を提案します
 labels:
-  - enhancement
-  - needs triage
+  - feature
 body:
   - type: textarea
     id: user-story
