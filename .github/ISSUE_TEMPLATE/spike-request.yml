@@ -1,0 +1,38 @@
+name: 🔬 Spike Request
+description: 調査や技術検証のためのスパイクを起票します
+labels:
+  - spike
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal / Objective - ゴール・目的
+      description: この調査の主な目的や問いは何かを記述します。
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope - スコープ
+      description: この調査の範囲内・範囲外の項目を具体的に記述します。
+    validations:
+      required: true
+  - type: input
+    id: timebox
+    attributes:
+      label: Timebox - タイムボックス
+      description: 'このスパイクの制限時間を設定します。(例: 8時間, 2日)'
+    validations:
+      required: true
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: Deliverables - 成果物
+      description: 'このスパイクの成果物を記述します。(例: 概要資料, プロトタイプ, 推奨事項)'
+    validations:
+      required: true
+  - type: textarea
+    id: additional-info
+    attributes:
+      label: Additional Information - 追加情報
+      description: その他、関連する情報や詳細を記述します。

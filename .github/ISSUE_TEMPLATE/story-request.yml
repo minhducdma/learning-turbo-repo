@@ -1,7 +1,7 @@
-name: ✨ Feature Request
-description: 新しい機能の追加や既存機能の改善を提案します
+name: 📖 Story Request
+description: 新しいストーリーを提案します
 labels:
-  - feature
+  - story
 body:
   - type: textarea
     id: user-story
