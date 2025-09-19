@@ -1,0 +1,36 @@
+name: 📝 Task Request
+description: 技術的なタスクを起票します
+labels:
+  - task
+body:
+  - type: input
+    id: task-title
+    attributes:
+      label: Task Title - タスクのタイトル
+      description: タスクの簡潔で明確なタイトルを記入します。
+    validations:
+      required: true
+  - type: input
+    id: parent-story
+    attributes:
+      label: Parent Story - 親ストーリー
+      description: 'このタスクが属する親ストーリーのIssue番号を記入します。(例: #123)'
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description - 詳細
+      description: 実行するタスクの詳細な説明を記入します。
+    validations:
+      required: true
+  - type: textarea
+    id: technical-notes
+    attributes:
+      label: Technical Notes - 技術的なメモ
+      description: 実装に関する技術的な詳細や考慮事項を記入します。
+  - type: textarea
+    id: definition-of-done
+    attributes:
+      label: Definition of Done - 完了の定義
+      description: このタスクが完了したとみなされるための基準を定義します。
