@@ -29,6 +29,16 @@ body:
     attributes:
       label: Technical Notes - 技術的なメモ
       description: 実装に関する技術的な詳細や考慮事項を記入します。
+  - type: input
+    id: estimate-time
+    attributes:
+      label: Estimate Time - 見積もり時間
+      description: 'このタスクの完了にかかる時間の見積もりを記入します。(例: 2h, 1d, 3p)'
+  - type: input
+    id: actual-time
+    attributes:
+      label: Actual Time - 実績時間
+      description: 'このタスクの完了に実際にかった時間を記入します。(例: 2h, 1d, 3p)'
   - type: textarea
     id: definition-of-done
     attributes:
