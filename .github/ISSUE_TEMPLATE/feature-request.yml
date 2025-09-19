@@ -1,0 +1,50 @@
+name: 🎁 Feature Request
+description: Codexの新しい機能を提案します
+labels:
+  - enhancement
+  - needs triage
+body:
+  - type: textarea
+    id: user-story
+    attributes:
+      label: User story - ユーザーストーリー
+      description: 誰が（どのようなユーザーが）、何をしたいか、なぜしたいのかを明確に書きます。これにより担当者たちは、具体的な業務を理解して、作業にとりかかれます。
+    validations:
+      required: true
+  - type: textarea
+    id: user-merit
+    attributes:
+      label: User merit - ユーザーメリット
+      description: この機能を追加することによってユーザーが得られる具体的なメリットを記載します。機能の価値や利便性について簡潔に書きます。
+    validations:
+      required: true
+  - type: textarea
+    id: feature-request
+    attributes:
+      label: Feature request - フィーチャー内容
+      description: 追加や変更を希望する具体的な機能の内容を、明確かつ簡潔に記述します。画面イメージ、機能フロー、期待される挙動を箇条書きなどで詳細に書きます。
+    validations:
+      required: true
+  - type: textarea
+    id: implementation-approach
+    attributes:
+      label: Implementation approach - 実装方法
+      description: 実装の技術的な方針やアプローチを簡単に記載します。使用する技術や影響するシステム・モジュール、API仕様など、開発者向けの具体的な実装指針を含めます。
+  - type: textarea
+    id: impact-scope
+    attributes:
+      label: Impact scope - スコープ
+      description: この機能追加や変更が影響を及ぼす範囲を明確にします。影響範囲がシステム内のどの部分に及ぶか、他システムや業務プロセスへの影響も含めて具体的に記載します。
+  - type: markdown
+    attributes:
+      value: '## Test acceptance - 完了定義'
+  - type: textarea
+    id: acceptance-business
+    attributes:
+      label: From business point of view - ビジネス観点
+      description: ビジネス要件が満たされていることを確認するためのテスト条件を記載します。期待されるビジネス成果が実現できているかを検証します。
+  - type: textarea
+    id: acceptance-implementation
+    attributes:
+      label: From implementation point of view - 開発観点
+      description: 技術的に想定通りの動作をしていることを確認するテスト条件を記載します。機能の動作確認、エラー処理、パフォーマンス要件など具体的な技術的条件を示します。
