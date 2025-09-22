@@ -30,7 +30,7 @@ COPY . .
 RUN pnpm run build
 
 # Install Redis server
-RUN apt-get update && apt-get install -y redis-server && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y redis-server postgresql-client && rm -rf /var/lib/apt/lists/*
 
 # Ensure node user owns everything
 RUN chown -R node:node /workspace /tmp/turbod
