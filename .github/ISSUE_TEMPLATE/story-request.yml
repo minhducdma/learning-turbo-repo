@@ -18,13 +18,6 @@ body:
     validations:
       required: true
   - type: textarea
-    id: feature-request
-    attributes:
-      label: Feature request - フィーチャー内容
-      description: 追加や変更を希望する具体的な機能の内容を、明確かつ簡潔に記述します。画面イメージ、機能フロー、期待される挙動を箇条書きなどで詳細に書きます。
-    validations:
-      required: true
-  - type: textarea
     id: implementation-approach
     attributes:
       label: Implementation approach - 実装方法

@@ -18,10 +18,10 @@ body:
     validations:
       required: true
   - type: textarea
-    id: description
+    id: feature-request
     attributes:
-      label: Description - 詳細
-      description: 実行するタスクの詳細な説明を記入します。
+      label: Feature request - フィーチャー内容
+      description: 追加や変更を希望する具体的な機能の内容を、明確かつ簡潔に記述します。画面イメージ、機能フロー、期待される挙動を箇条書きなどで詳細に書きます。
     validations:
       required: true
   - type: textarea
@@ -39,8 +39,16 @@ body:
     attributes:
       label: Actual Time - 実績時間
       description: 'このタスクの完了に実際にかった時間を記入します。(例: 2h, 1d, 3p)'
-  - type: textarea
-    id: definition-of-done
+  - type: markdown
     attributes:
-      label: Definition of Done - 完了の定義
-      description: このタスクが完了したとみなされるための基準を定義します。
+      value: '## Test acceptance - 完了定義'
+  - type: textarea
+    id: acceptance-business
+    attributes:
+      label: From business point of view - ビジネス観点
+      description: ビジネス要件が満たされていることを確認するためのテスト条件を記載します。期待されるビジネス成果が実現できているかを検証します。
+  - type: textarea
+    id: acceptance-implementation
+    attributes:
+      label: From implementation point of view - 開発観点
+      description: 技術的に想定通りの動作をしていることを確認するテスト条件を記載します。機能の動作確認、エラー処理、パフォーマンス要件など具体的な技術的条件を示します。
