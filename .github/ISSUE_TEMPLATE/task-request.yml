@@ -10,13 +10,6 @@ body:
       description: タスクの簡潔で明確なタイトルを記入します。
     validations:
       required: true
-  - type: input
-    id: parent-story
-    attributes:
-      label: Parent Story - 親ストーリー
-      description: 'このタスクが属する親ストーリーのIssue番号を記入します。(例: #123)'
-    validations:
-      required: true
   - type: textarea
     id: feature-request
     attributes:
