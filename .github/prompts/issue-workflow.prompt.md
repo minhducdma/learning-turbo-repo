@@ -17,36 +17,38 @@ Automate the complete workflow for handling a GitHub issue from reading to creat
 #### 1. Read and Analyze Issue
 
 ```
-Action: Fetch issue #{number_issue} from GitHub
-- Read issue title, description, and all metadata
-- Identify acceptance criteria and requirements
-- Note any mentioned dependencies or blockers
-- Extract reviewer information from issue fields
+Action: Serena reads and analyzes issue #{number_issue} from GitHub.
+- Read the issue title, description, comments, and all metadata to fully understand the context.
+- Identify clear acceptance criteria and all stated requirements.
+- Note any mentioned dependencies, blockers, or related issues.
+- Extract reviewer information from issue fields.
+- Analyze the existing codebase to identify relevant files, modules, and conventions related to the issue. If the implementation path is unclear, refer to sibling modules or directories for established patterns and examples.
 ```
 
 #### 2. Create Development Plan
 
 ```
-Based on the issue analysis, create a structured plan:
+Based on the issue and codebase analysis, Serena creates a structured development plan:
 
 a) Technical Analysis:
-   - Identify affected components/modules
-   - List required changes (files, functions, tests)
-   - Note potential impacts on existing functionality
+   - Identify affected components/modules, drawing from the initial codebase review.
+   - If the implementation strategy is uncertain, explicitly state the intention to reference similar modules/components (e.g., "Refer to the implementation of the 'users' module for patterns on creating the new 'products' module.").
+   - List required changes (files to be created/modified, functions, tests).
+   - Note potential impacts on existing functionality and how to mitigate them.
 
 b) Implementation Steps:
-   - Break down the work into logical commits
-   - Define the order of implementation
-   - Estimate complexity for each step
+   - Break down the work into logical, atomic commits.
+   - Define a clear order of implementation.
+   - Estimate the complexity for each step.
 
 c) Testing Strategy:
-   - Unit tests needed
-   - Integration tests required
-   - Manual testing scenarios
+   - Define what unit tests need to be created or updated.
+   - Define what integration tests are required.
+   - Outline any necessary manual testing scenarios.
 
 d) Timeline:
-   - Estimated completion time
-   - Milestones if applicable
+   - Estimated completion time.
+   - Define milestones if the task is large.
 ```
 
 #### 3. Update Issue Status

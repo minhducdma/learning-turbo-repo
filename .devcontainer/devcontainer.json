@@ -67,7 +67,7 @@
               "--network",
               "host",
               "-v",
-              "/workspace:/workspaces/projects",
+              "/workspace:/workspace",
               "ghcr.io/oraios/serena:latest",
               "serena",
               "start-mcp-server",
