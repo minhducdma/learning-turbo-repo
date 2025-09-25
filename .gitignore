@@ -77,3 +77,9 @@ dump.rdb
 
 # Copilaude files
 .copilaude
+
+# Gemini files
+.gemini
+
+# Serena files
+.serena

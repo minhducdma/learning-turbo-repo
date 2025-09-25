@@ -18,6 +18,9 @@
     "@repo/ui#build": {
       "outputs": []
     },
+    "@repo/db#build": {
+      "outputs": []
+    },
     "lint": {
       "dependsOn": ["^lint"]
     },
