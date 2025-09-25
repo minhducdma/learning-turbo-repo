@@ -1,4 +1,6 @@
-import { Entity, PrimaryKey, Property } from '@mikro-orm/core';
+import { Entity, PrimaryKey, Property, ManyToOne } from '@mikro-orm/core';
+
+import { Department } from './department.entity';
 
 @Entity({ tableName: 'users' })
 export class User {
@@ -23,4 +25,7 @@ export class User {
 
   @Property()
   passwordHash!: string;
+
+  @ManyToOne({ entity: () => Department, nullable: true, fieldName: 'department_id', updateRule: 'set null', deleteRule: 'set null' })
+  department?: Department | null;
 }
