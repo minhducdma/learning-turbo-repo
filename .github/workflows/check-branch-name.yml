@@ -1,0 +1,29 @@
+name: Check Branch Name Convention
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+    branches:
+      - main
+
+jobs:
+  check-name:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Branch Name
+        run: |
+          BRANCH_NAME="${{ github.head_ref }}"
+          echo "Checking branch name: $BRANCH_NAME"
+
+          # Regex requires: (feature|bugfix|hotfix)/KEY-123-any-description
+          REGEX="^(feature|bugfix|hotfix)\/[A-Z]+-[0-9]+-.*$"
+
+          if [[ $BRANCH_NAME =~ $REGEX ]]; then
+            echo "✓ Branch name is compliant."
+            exit 0
+          else
+            echo "::error::Branch name '$BRANCH_NAME' is NOT compliant."
+            echo "::error::It MUST follow the format: 'feature/JIRA-KEY-description' or 'bugfix/JIRA-KEY-description' or 'hotfix/JIRA-KEY-description'"
+            echo "::error::Example: feature/PROJ-123-add-user-authentication"
+            exit 1
+          fi
